@@ -46,7 +46,7 @@ const ogImage = '/images/engineering/hero-inox-s-forma-premium.webp';
         <div class="hero__copy">
           <p class="eyebrow"><span></span> MODULARNI SISTEMI / PREMIUM ENGINEERING</p>
           <h1 id="programs-title">Proizvodi sa <em>razlogom.</em></h1>
-          <p class="hero__lead">Različiti sistemi. Jedan princip: precizna konstrukcija, funkcionalni detalji i rešenja koja odgovaraju prostoru.</p>
+          <p class="hero__lead">Inox kanalice po meri, modularne čelične podkonstrukcije i Fire Pit Grill. Izaberite program prema nameni prostora i pogledajte konstrukciju, primene i tehničke podatke.</p>
           <a class="button button--orange" href="#programi">Istražite programe <span aria-hidden="true">↗</span></a>
           <p class="hero__note">OBLIK. FUNKCIJA. KONSTRUKCIJA.</p>
         </div>
@@ -80,7 +80,7 @@ const ogImage = '/images/engineering/hero-inox-s-forma-premium.webp';
                 <p class="program__statement">{p.statement}</p>
                 <p class="program__summary">{p.summary}</p>
                 <div class="program__tags">{p.tags.map((tag) => <span>{tag}</span>)}</div>
-                <a class="program__link" href={p.href}>Istražite program <span aria-hidden="true">↗</span></a>
+                <a class="program__link" href={p.href}>Pogledajte: {p.name} <span aria-hidden="true">↗</span></a>
               </div>
             </article>
           ))}

@@ -1,7 +1,8 @@
 ---
+import BuyerGuide from "../../components/BuyerGuide.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const pageTitle = 'Modularna čelična podkonstrukcija';
-const pageDescription = 'Modularna čelična podkonstrukcija za industrijske podeste, platforme, tehničke pristupe i arhitektonske površine. Čelični moduli, klizni konektori i nivelacione stope; završna obloga prema nameni.';
+const pageTitle = 'Čelične podkonstrukcije za podeste';
+const pageDescription = 'Modularne čelične podkonstrukcije za podeste, platforme i terase. Raspored modula, nivelacija i oslonci prema projektu, uz oblogu prilagođenu nameni.';
 const canonicalURL = 'https://modularnisistemi.com/modularne-celicne-podkonstrukcije/';
 const applications = [
   { no: '01', title: 'Industrija i mašine', description: 'Podesti uz mašine, pristupne i servisne površine — geometrija prema konkretnom radnom prostoru.' },
@@ -27,7 +28,7 @@ const process = [
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <div class="eyebrow"><span></span> MODULARNI SISTEMI / PREMIUM ENGINEERING</div>
-          <h1 id="hero-heading">Čelična osnova.<br /><em>Sloboda primene.</em></h1>
+          <h1 id="hero-heading">Čelične podkonstrukcije.<br /><em>Za vaš prostor.</em></h1>
           <p>Modularna čelična podkonstrukcija za podeste, platforme i tehničke površine. Od industrijskih zona oko mašina do arhitektonskih prostora — konstrukciju prilagođavamo nameni.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#sistem">Istražite sistem <span>↗</span></a>
@@ -80,6 +81,8 @@ const process = [
       <p class="tech-note">Nosivost, broj i raspored oslonaca, završna zaštita i pogodnost za određenu industrijsku primenu moraju se potvrditi za konkretan projekat. Fotografija prikazuje originalnu konstrukciju; za izradu se koriste usaglašeni tehnički crteži.</p></div>
     </section>
     <section class="process section-light"><div class="wrap"><div class="section-head"><div><div class="eyebrow dark"><span></span> OD ZAHTEVA DO REŠENJA</div><h2>Prvo prostor i funkcija.<br /><em>Zatim konstrukcija.</em></h2></div></div><div class="process-grid">{process.map(item => <article><span>{item.no}</span><h3>{item.title}</h3><p>{item.desc}</p></article>)}</div></div></section>
+    <BuyerGuide title="Podkonstrukcija prema podu i nameni." intro="Za čeličnu osnovu terase, podesta ili platforme važno je zajedno definisati završnu oblogu, raspored oslonaca i uslove korišćenja." items={[{"question": "Može li podkonstrukcija da nosi WPC ili drvenu oblogu?", "answer": "WPC i drvo su moguće završne obloge. Razmak nosača i način pričvršćivanja usklađuju se sa odabranom oblogom i uputstvom njenog proizvođača. Zato je za razradu korisno dostaviti naziv ili tehnički list obloge, uz dimenzije terase."}, {"question": "Da li je sistem samo za terase?", "answer": "Nije. Čelični moduli mogu biti osnova za podeste, tehničke platforme i pristupne površine uz opremu. Za svaku primenu zasebno se definišu geometrija, oslonci i potrebna opterećenja. Namena se ne zaključuje samo iz izgleda modula."}, {"question": "Kako se određuju visina i nosivost?", "answer": "Polazimo od visine gotovog poda, postojeće podloge i načina korišćenja. Raspored modula, broj oslonaca i potrebne provere određuju se prema projektu. Jedna univerzalna nosivost ne može se primeniti na sve konfiguracije."}, {"question": "Šta je potrebno za ponudu?", "answer": "Pošaljite osnovu sa merama, fotografije podloge, željenu visinu, vrstu završne obloge i opis onoga što će biti na platformi. Navedite da li je prostor unutrašnji ili spoljašnji i da li ispod poda treba ostaviti pristup instalacijama."}]} links={[{"label": "Pošaljite skicu ili upit", "href": "/posaljite-upit/"}, {"label": "Projektovanje i 3D modelovanje", "href": "/projektovanje-i-3d-modelovanje/"}]} />
+
     <section class="cta"><div class="wrap cta-inner"><div><div class="eyebrow"><span></span> VAŠ ZADATAK / NAŠA KONSTRUKCIJA</div><h2>Imate prostor koji treba<br /><em>pretvoriti u funkcionalnu površinu?</em></h2><p>Dovoljni su skica, fotografija, dimenzije ili opis namene da započnemo razgovor.</p></div><div class="cta-actions"><a class="button button-primary" href="/kontakt/">Pošaljite upit <span>↗</span></a><a class="mail" href="mailto:kontakt@modularnisistemi.com">kontakt@modularnisistemi.com <span>↗</span></a></div></div></section>
   </div>
 </BaseLayout>

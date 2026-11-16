@@ -1,4 +1,5 @@
 ---
+import BuyerGuide from "../components/BuyerGuide.astro";
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -228,6 +229,8 @@ const process = [
     </section>
 
 
+
+    <BuyerGuide title="Šta dobijate kroz projektovanje?" intro="Obim CAD modelovanja i tehničke dokumentacije dogovaramo prema sledećem koraku: proveri koncepta, ponudi proizvođača ili pripremi izrade." items={[{"question": "Da li moram imati gotov tehnički crtež?", "answer": "Ne. Možemo početi od skice, fotografije, opisa funkcije ili postojećeg dela. Potrebno je da objasnite šta proizvod treba da radi i koje mere ili ograničenja već poznajete. Nakon pregleda definišemo šta treba dodatno izmeriti ili razraditi."}, {"question": "Koja je razlika između 3D modela i dokumentacije za izradu?", "answer": "3D model opisuje geometriju delova i njihov položaj u sklopu. Za izradu mogu biti potrebni i kotirani radionički crteži, preseci, detalji spojeva i specifikacije. Potrebnu dokumentaciju biramo prema tehnologiji i zahtevima radionice koja izrađuje proizvod."}, {"question": "Da li pripremate STEP, DXF i DWG fajlove?", "answer": "Format isporuke dogovaramo prema zadatku. STEP je namenjen razmeni 3D geometrije, a DXF i DWG tehničkim crtežima i odgovarajućoj pripremi obrade. Pre početka usaglašavamo koji fajlovi i nivo razrade su potrebni primaocu dokumentacije."}, {"question": "Kako se određuje cena projektovanja?", "answer": "Cena zavisi od složenosti proizvoda ili sklopa, kvaliteta polaznih podataka i obima dokumentacije. Pošaljite opis zadatka i postojeće podloge. Ponudu i obim rada definišemo pre početka, uključujući dogovorene izmene i način predaje dokumentacije."}]} links={[{"label": "Pošaljite skicu ili upit", "href": "/posaljite-upit/"}, {"label": "Tehnička priprema nabavke", "href": "/tehnicka-priprema-nabavke/"}]} />
 
     <section class="contact">
 

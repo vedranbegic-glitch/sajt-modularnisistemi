@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+  items: { question: string; answer: string }[];
+  links?: { label: string; href: string }[];
+}
+const { title, intro, items, links = [] } = Astro.props;
+---
+<section class="buyer-guide" aria-label={title}>
+  <div class="guide-inner">
+    <p class="guide-eyebrow">IZBOR I PRIPREMA PROJEKTA</p>
+    <h2>{title}</h2>
+    <p class="guide-intro">{intro}</p>
+    <div class="guide-questions">
+      {items.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+    {links.length > 0 && <nav aria-label="Povezane informacije">{links.map(link => <a href={link.href}>{link.label}<span aria-hidden="true"> ↗</span></a>)}</nav>}
+  </div>
+</section>
+<style>
+  .buyer-guide{background:#eef2f3;color:#102431;font-family:Manrope,system-ui,sans-serif;padding:clamp(40px,6vw,72px) 0}
+  .guide-inner{width:min(100% - 48px,1160px);margin-inline:auto}
+  .guide-eyebrow{margin:0 0 14px;color:#a84400;font-size:10px;font-weight:800;letter-spacing:.12em}
+  h2{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.035em;overflow-wrap:break-word}
+  .guide-intro{max-width:760px;margin:18px 0 26px;color:#465e6c;font-size:15px;line-height:1.75}
+  details{border-top:1px solid #cad5db;padding:0 2px}
+  details:last-child{border-bottom:1px solid #cad5db}
+  summary{padding:18px 0;cursor:pointer;font-size:15px;font-weight:700;line-height:1.5}
+  details p{max-width:850px;margin:0 0 22px;color:#465e6c;line-height:1.8;font-size:14px}
+  nav{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:24px}
+  a{color:#102431;font-size:13px;font-weight:700;text-underline-offset:4px;line-height:1.8;padding:8px 0}
+  a span{color:#a84400}summary:focus-visible,a:focus-visible{outline:2px solid #ff6900;outline-offset:4px}
+  @media(max-width:600px){.guide-inner{width:calc(100% - 40px)}nav{flex-direction:column;gap:4px}}
+</style>
