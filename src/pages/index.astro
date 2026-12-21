@@ -136,15 +136,17 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
 <BaseLayout
 
-  title="Inox odvodnjavanje i modularna rešenja"
+  title="Inox kanalice po meri i čelične podkonstrukcije"
 
-  description="Modularni Sistemi — inox odvodnjavanje, modularne čelične podkonstrukcije i Fire Pit Grill. Precizna konstrukcija i rešenja po meri prostora."
+  description="Modularni Sistemi — inox kanalice po meri, modularne čelične podkonstrukcije i Fire Pit Grill. Projektovanje i rešenja po meri za Srbiju i region."
 
   ogImage={programs[0].hero}
 
+  preloadImage={programs[0].hero}
+
 >
 
-  <main id="engineering-home" class="eng">
+  <div id="engineering-home" class="eng">
 
     <!-- 01 / HERO — veliki proizvodni kadar, ne fotografija u uskoj koloni -->
 
@@ -156,7 +158,9 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
           <p class="eng-overline eng-overline--light"><span></span> MODULARNI SISTEMI / ENGINEERING & DESIGN</p>
 
-          <h1 id="eng-main-title">Jedan sistem.<br /><em>Bezbroj mogućnosti.</em></h1>
+          <p class="eng-hero__display">Jedan sistem. <br /><em>Bezbroj mogućnosti.</em></p>
+
+          <h1 id="eng-main-title" class="eng-hero__seo-title">Inox sistemi odvodnjavanja i modularne čelične konstrukcije po meri</h1>
 
           <p class="eng-hero__text">Precizno oblikovani proizvodi. Rešenja koja prate vaš prostor.</p>
 
@@ -180,9 +184,9 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
               <div data-hero-picture class:list={["eng-hero__picture", { "is-active": i === 0, "is-studio": p.studio }] }>
 
-                {p.studio && <img class="eng-hero__backdrop" src={p.hero} alt="" aria-hidden="true" loading="lazy" decoding="async" /> }
+                {p.studio && <img class="eng-hero__backdrop" src={i === 0 ? p.hero : undefined} data-src={i > 0 ? p.hero : undefined} alt="" aria-hidden="true" loading="lazy" decoding="async" /> }
 
-                <img class="eng-hero__main" src={p.hero} alt={p.heroAlt} loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} decoding="async" width={p.studio ? 1086 : 1600} height={p.studio ? 1448 : 900} style={`object-position:${p.position}`} />
+                <img class="eng-hero__main" src={i === 0 ? p.hero : undefined} data-src={i > 0 ? p.hero : undefined} alt={p.heroAlt} loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : "auto"} decoding={i === 0 ? "sync" : "async"} width={p.studio ? 1086 : 1600} height={p.studio ? 1448 : 900} style={`object-position:${p.position}`} />
 
               </div>
 
@@ -262,7 +266,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
             <p class="eng-overline"><span></span> PROIZVODNI PROGRAM</p>
 
-            <h2 id="eng-programs-title">Proizvodi u fokusu.<br /><span>Detalji u svakom sistemu.</span></h2>
+            <h2 id="eng-programs-title">Proizvodi u fokusu. <br /><span>Detalji u svakom sistemu.</span></h2>
 
           </div>
 
@@ -280,7 +284,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
                 <div class:list={["eng-explorer__image", { "is-active": i === 0, "is-studio": p.studio }]} data-explorer-image>
 
-                  <img src={p.preview} alt={p.previewAlt} width="1500" height="1050" loading="lazy" decoding="async" />
+                  <img src={i === 0 ? p.preview : undefined} data-src={i > 0 ? p.preview : undefined} alt={p.previewAlt} width="1500" height="1050" loading="lazy" decoding="async" />
 
                 </div>
 
@@ -340,7 +344,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
             <p class="eng-overline eng-overline--light"><span></span> PRECIZNOST U DETALJU</p>
 
-            <h2 id="eng-details-title">Konstrukcija koja<br /><em>govori za sebe.</em></h2>
+            <h2 id="eng-details-title">Konstrukcija koja <br /><em>govori za sebe.</em></h2>
 
           </div>
 
@@ -378,7 +382,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
           <p class="eng-overline"><span></span> VAŠA IDEJA JE DOBAR POČETAK</p>
 
-          <h2 id="eng-contact-title">Imate ideju?<br /><em>Počnimo od nje.</em></h2>
+          <h2 id="eng-contact-title">Imate ideju? <br /><em>Počnimo od nje.</em></h2>
 
           <p>Fotografija, skica ili dimenzije? Dovoljno je za početak.</p>
 
@@ -396,7 +400,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
     </section>
 
-  </main>
+  </div>
 
 </BaseLayout>
 
@@ -454,11 +458,13 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
   .eng-hero__copy { display:flex; flex-direction:column; justify-content:center; padding:20px 0 25px; min-width:0; }
 
-  .eng-hero h1 { margin-top:25px; font-size:clamp(45px,4.5vw,72px); font-weight:800; line-height:1.055; letter-spacing:-.071em; }
+  .eng-hero__display { margin-top:25px; font-size:clamp(45px,4.5vw,72px); font-weight:800; line-height:1.055; letter-spacing:-.071em; }
 
-  .eng-hero h1 em { display:inline-block; }
+  .eng-hero__display em { display:inline-block; }
 
-  .eng-hero__text { max-width:380px; margin-top:22px!important; font-size:15px; line-height:1.7; color:#c3d1db; }
+  .eng-hero__seo-title { max-width:430px; margin-top:14px; font-size:12.5px; font-weight:600; line-height:1.5; letter-spacing:.01em; color:#93aab8; }
+
+  .eng-hero__text { max-width:380px; margin-top:10px!important; font-size:15px; line-height:1.7; color:#c3d1db; }
 
   .eng-hero .eng-actions { margin-top:26px; }
 
@@ -666,7 +672,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
     .eng-hero__composition { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:22px; }
 
-    .eng-hero h1 { font-size:clamp(39px,4.6vw,60px); }
+    .eng-hero__display { font-size:clamp(39px,4.6vw,60px); }
 
     .eng-hero__stage { height:445px; }
 
@@ -686,9 +692,9 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
     .eng-hero__copy { padding:22px 0 25px; }
 
-    .eng-hero h1 { max-width:720px; margin-top:15px; font-size:clamp(41px,7vw,64px); }
+    .eng-hero__display { max-width:720px; margin-top:15px; font-size:clamp(41px,7vw,64px); }
 
-    .eng-hero__text { margin-top:15px!important; }
+    .eng-hero__text { margin-top:10px!important; }
 
     .eng-hero__side-note { display:none; }
 
@@ -728,7 +734,9 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
     .eng-hero__copy { padding-bottom:24px; }
 
-    .eng-hero h1 { font-size:clamp(34px,9.4vw,49px); line-height:1.065; }
+    .eng-hero__display { font-size:clamp(34px,9.4vw,49px); line-height:1.065; }
+
+    .eng-hero__seo-title { font-size:11.5px; margin-top:11px; }
 
     .eng-hero__text { font-size:13px; }
 
@@ -812,7 +820,7 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
   @media (max-width:360px) {
 
-    .eng-hero h1 { font-size:33px; }
+    .eng-hero__display { font-size:33px; }
 
     .eng-actions { grid-template-columns:1fr; }
 
@@ -894,11 +902,23 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
     };
 
+    const hydrateDeferred = (scope: ParentNode) => {
+      scope.querySelectorAll<HTMLImageElement>("img[data-src]").forEach((img) => {
+        const nextSrc = img.dataset.src;
+        if (nextSrc && !img.getAttribute("src")) {
+          img.src = nextSrc;
+          img.removeAttribute("data-src");
+        }
+      });
+    };
+
     const choose = (i: number) => {
 
       if (!slides.length) return;
 
       current = ((i % slides.length) + slides.length) % slides.length;
+
+      if (slides[current]) hydrateDeferred(slides[current]);
 
       slides.forEach((slide, j) => slide.classList.toggle("is-active", j === current));
 
@@ -1082,6 +1102,8 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 
     const showProgram=(i:number)=>{
 
+      if (previews[i]) hydrateDeferred(previews[i]);
+
       items.forEach((item,j)=>item.classList.toggle("is-active",i===j));
 
       previews.forEach((p,j)=>p.classList.toggle("is-active",i===j));
@@ -1105,6 +1127,13 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
       item.addEventListener("focus",()=>showProgram(i));
 
     });
+
+    const warmUpSlides = () => hydrateDeferred(root);
+    if ("requestIdleCallback" in window) {
+      window.addEventListener("load", () => window.requestIdleCallback(warmUpSlides, { timeout: 1500 }), { once: true });
+    } else {
+      window.addEventListener("load", () => setTimeout(warmUpSlides, 1200), { once: true });
+    }
 
   };
 

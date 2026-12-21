@@ -30,15 +30,22 @@ const steps = [
 
 const email = CONTACT.generalEmail;
 
+const breadcrumbs = [
+  { name: 'Početna', path: '/' },
+  { name: 'Partneri', path: '/partneri/' },
+];
+
 ---
 
 <BaseLayout
 
   title="Partneri · Inženjerska saradnja"
 
-  description="Saradnja Modularnih Sistema sa projektantima, arhitektama, izvođačima, industrijom i poslovnim partnerima. Konstrukcija i izrada prema konkretnom zadatku."
+  description="Inženjerska saradnja sa projektantima, arhitektama, izvođačima i kompanijama u Srbiji i regionu (BiH, CG, HR). Konstrukcija i razrada prema zadatku."
 
   canonical="https://modularnisistemi.com/partneri/"
+
+  breadcrumbs={breadcrumbs}
 
 >
 
@@ -52,7 +59,7 @@ const email = CONTACT.generalEmail;
 
           <p class="eyebrow">MODULARNI SISTEMI / PREMIUM ENGINEERING</p>
 
-          <h1>Dobri projekti.<br /><span>Pravi partneri.</span></h1>
+          <h1>Dobri projekti. <br /><span>Pravi partneri.</span></h1>
 
           <p class="lead">Od prve skice do gotove konstrukcije. Sarađujemo sa ljudima koji od tehničkog zadatka očekuju promišljeno i funkcionalno rešenje.</p>
 
@@ -72,7 +79,7 @@ const email = CONTACT.generalEmail;
 
           <div class="panel-top"><span>MS / PARTNERSHIP STUDY</span><span>01 — 04</span></div>
 
-          <div class="panel-center"><span class="tiny">JEDAN PRINCIP SARADNJE</span><h2>Razumemo zadatak.<br /><span>Razvijamo rešenje.</span></h2><div class="drawing" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+          <div class="panel-center"><span class="tiny">JEDAN PRINCIP SARADNJE</span><h2>Razumemo zadatak. <br /><span>Razvijamo rešenje.</span></h2><div class="drawing" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
 
           <div class="panel-bottom">PROJEKTOVANJE / KONSTRUKCIJA / REALIZACIJA <span aria-hidden="true">↗</span></div>
 
@@ -86,7 +93,7 @@ const email = CONTACT.generalEmail;
 
       <div class="wrap">
 
-        <div class="section-heading"><div><p class="eyebrow">OBLASTI SARADNJE</p><h2>Različiti partneri.<br /><span>Zajednički cilj.</span></h2></div><p>Saradnju oblikujemo prema ulozi partnera i specifičnostima projekta — bez nametanja unapred definisanog rešenja.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">OBLASTI SARADNJE</p><h2>Različiti partneri. <br /><span>Zajednički cilj.</span></h2></div><p>Saradnju oblikujemo prema ulozi partnera i specifičnostima projekta — bez nametanja unapred definisanog rešenja.</p></div>
 
         <div class="partner-list">
 
@@ -116,7 +123,7 @@ const email = CONTACT.generalEmail;
 
       <div class="wrap">
 
-        <div class="section-heading"><div><p class="eyebrow">NAŠ PRISTUP</p><h2>Ne prilagođavamo zadatak proizvodu.<br /><span>Prilagođavamo konstrukciju zadatku.</span></h2></div><p>Razmišljamo o celom sistemu: nameni, materijalu, spojevima, dostupnosti za održavanje i uslovima ugradnje.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">NAŠ PRISTUP</p><h2>Ne prilagođavamo zadatak proizvodu. <br /><span>Prilagođavamo konstrukciju zadatku.</span></h2></div><p>Razmišljamo o celom sistemu: nameni, materijalu, spojevima, dostupnosti za održavanje i uslovima ugradnje.</p></div>
 
         <div class="principle-grid"><div><b>01 / FUNKCIJA</b><h3>Razumevanje primene</h3><p>Polazimo od toga šta sistem treba da omogući.</p></div><div><b>02 / KONSTRUKCIJA</b><h3>Detalj koji ima smisla</h3><p>Oblik i povezivanje elemenata razrađujemo prema zadatku.</p></div><div><b>03 / SARADNJA</b><h3>Otvoren tehnički dijalog</h3><p>Rešenje usklađujemo sa partnerima uključenim u projekat.</p></div></div>
 
@@ -126,7 +133,7 @@ const email = CONTACT.generalEmail;
 
     <section class="process section-light">
 
-      <div class="wrap"><div class="section-heading"><div><p class="eyebrow">TOK SARADNJE</p><h2>Prvo razumevanje.<br /><span>Zatim realizacija.</span></h2></div><p>Jednostavan put od prvog razgovora do usaglašenog tehničkog rešenja.</p></div>
+      <div class="wrap"><div class="section-heading"><div><p class="eyebrow">TOK SARADNJE</p><h2>Prvo razumevanje. <br /><span>Zatim realizacija.</span></h2></div><p>Jednostavan put od prvog razgovora do usaglašenog tehničkog rešenja.</p></div>
 
       <div class="step-grid">{steps.map((step) => <div class="step"><b>{step.num}</b><h3>{step.title}</h3><p>{step.body}</p></div>)}</div>
 
@@ -134,7 +141,7 @@ const email = CONTACT.generalEmail;
 
     </section>
 
-    <section class="contact-strip"><div class="wrap contact-grid"><div><p class="eyebrow">VAŠ ZADATAK / NAŠA KONSTRUKCIJA</p><h2>Imate projekat?<br /><span>Razgovarajmo.</span></h2><p>Dovoljni su skica, fotografija, crtež ili kratak opis onoga što želite da realizujete.</p></div><div class="contact-links"><a href="/kontakt/" class="btn primary">Pošaljite upit <span aria-hidden="true">↗</span></a><a href={`mailto:${email}`} class="email-link">{email} <span aria-hidden="true">↗</span></a></div></div></section>
+    <section class="contact-strip"><div class="wrap contact-grid"><div><p class="eyebrow">VAŠ ZADATAK / NAŠA KONSTRUKCIJA</p><h2>Imate projekat? <br /><span>Razgovarajmo.</span></h2><p>Dovoljni su skica, fotografija, crtež ili kratak opis onoga što želite da realizujete.</p></div><div class="contact-links"><a href="/kontakt/" class="btn primary">Pošaljite upit <span aria-hidden="true">↗</span></a><a href={`mailto:${email}`} class="email-link">{email} <span aria-hidden="true">↗</span></a></div></div></section>
 
   </div>
 

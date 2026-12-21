@@ -26,7 +26,7 @@ export const SITE = {
   tagline: 'JEDAN SISTEM. BEZBROJ MOGUĆNOSTI.',
   url: 'https://modularnisistemi.com',
   domain: 'modularnisistemi.com',
-  description: 'Inox sistemi odvodnjavanja, modularne čelične podkonstrukcije i Fire Pit Grill. Projektovanje i 3D modelovanje prema konkretnom zadatku.',
+  description: 'Inox sistemi odvodnjavanja po meri, modularne čelične podkonstrukcije i Fire Pit Grill. Projektovanje i 3D modelovanje za Srbiju i region (BiH, CG, HR).',
   philosophy: 'Ne prodajemo samo proizvod. Projektujemo rešenje prema prostoru.',
   heroEyebrow: 'MODULARNI SISTEMI · OBLIK. FUNKCIJA. KONSTRUKCIJA.',
   heroH1: 'Jedan sistem. Bezbroj mogućnosti.',
@@ -41,6 +41,19 @@ export const CONTACT: ContactInfo = {
   phone: '+381 66 241 386',
   phoneFormatted: '+38166241386',
 };
+
+export const SOCIAL_LINKS = [
+  'https://www.youtube.com/@modularnisistemi',
+  'https://www.instagram.com/modularni_sistemi/',
+  'https://www.tiktok.com/@modularnisistemi.com',
+];
+
+export const AREA_SERVED = [
+  { '@type': 'Country', name: 'Srbija', identifier: 'RS' },
+  { '@type': 'Country', name: 'Bosna i Hercegovina', identifier: 'BA' },
+  { '@type': 'Country', name: 'Crna Gora', identifier: 'ME' },
+  { '@type': 'Country', name: 'Hrvatska', identifier: 'HR' },
+];
 
 export const NAVIGATION: NavItem[] = [
   { label: 'Proizvodi', href: '/proizvodi/' },

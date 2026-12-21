@@ -33,18 +33,24 @@ const items = gallery.flatMap((group, groupIndex) => group.images.map((item, ima
   categoryLabel: group.label,
   number: String(groupIndex * 2 + imageIndex + 1).padStart(2, '0'),
 })));
+const breadcrumbs = [
+  { name: 'Početna', path: '/' },
+  { name: 'Galerija', path: '/galerija/' },
+];
 ---
 <BaseLayout
-  title="Galerija proizvoda i primene"
-  description="Galerija Modularnih Sistema: inox odvodnjavanje, čelične podkonstrukcije i Fire Pit Grill. Fotografije proizvoda, detalja i primene u prostoru."
+  title="Galerija inox kanalica i čeličnih konstrukcija"
+  description="Galerija Modularnih Sistema: inox odvodnjavanje po meri, modularne čelične podkonstrukcije i Fire Pit Grill. Fotografije proizvoda, detalja i primene."
   ogImage="/images/inox/lucni-skriveni-inox-kanal-zalazak-sunca.webp"
+  breadcrumbs={breadcrumbs}
 >
   <div class="gallery-page">
     <section class="hero" aria-labelledby="gallery-title">
       <div class="wrap hero__inner">
         <div>
           <p class="eyebrow">Modularni Sistemi / Premium Engineering</p>
-          <h1 id="gallery-title">Detalji koji <span>govore za sebe.</span></h1>
+          <p class="hero__display">Detalji koji <span>govore za sebe.</span></p>
+          <h1 id="gallery-title" class="hero__seo-title">Galerija inox sistema odvodnjavanja, podkonstrukcija i detalja</h1>
         </div>
         <p class="hero__description">Galerija inox kanalica, čeličnih podkonstrukcija i Fire Pit roštilja. Pogledajte prikaze geometrije, spojeva i primene proizvoda u prostoru; tehničke detalje usaglašavamo prema projektu.</p>
       </div>
@@ -103,7 +109,7 @@ const items = gallery.flatMap((group, groupIndex) => group.images.map((item, ima
           <p>Fotografija, skica ili dimenzije dovoljni su za početak razgovora.</p>
         </div>
         <div class="contact__actions">
-          <a class="contact__button" href="/kontakt/">Pošaljite upit <span aria-hidden="true">↗</span></a>
+          <a class="contact__button" href="/posaljite-upit/">Pošaljite upit <span aria-hidden="true">↗</span></a>
           <a class="contact__email" href="mailto:kontakt@modularnisistemi.com">kontakt@modularnisistemi.com <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -119,8 +125,9 @@ const items = gallery.flatMap((group, groupIndex) => group.images.map((item, ima
   .eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--orange); }
   .hero { background: var(--navy); color: #fff; padding: 62px 0 56px; }
   .hero__inner { display: grid; grid-template-columns: 1.3fr .7fr; gap: 55px; align-items: end; }
-  .hero h1 { font-size: clamp(38px, 4.3vw, 66px); line-height: 1.02; letter-spacing: -.055em; font-weight: 800; margin: 22px 0 0; max-width: 760px; }
-  .hero h1 span, .gallery h2 span, .contact h2 span { color: var(--orange); }
+  .hero__display { font-size: clamp(38px, 4.3vw, 66px); line-height: 1.02; letter-spacing: -.055em; font-weight: 800; margin: 22px 0 0; max-width: 760px; }
+  .hero__display span, .gallery h2 span, .contact h2 span { color: var(--orange); }
+  .hero__seo-title { font-size: 13px; font-weight: 600; line-height: 1.5; letter-spacing: .01em; color: #91a9b8; margin: 12px 0 0; max-width: 620px; }
   .hero__description { max-width: 390px; color: #bfd0da; font-size: 14px; line-height: 1.8; margin: 0 0 6px; }
   .gallery { padding: 66px 0 78px; }
   .gallery__top { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
@@ -154,7 +161,7 @@ const items = gallery.flatMap((group, groupIndex) => group.images.map((item, ima
   .contact__email { display: flex; justify-content: space-between; border-bottom: 1px solid #c4d0d7; padding-bottom: 10px; text-decoration: none; color: var(--ink); font-size: 12px; }
   .contact__email span { color: var(--orange); }
   @media (max-width: 900px) { .hero__inner { grid-template-columns: 1fr; gap: 18px; } .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .contact__inner { grid-template-columns: 1fr; gap: 25px; } .contact__actions { max-width: 340px; } }
-  @media (max-width: 600px) { .wrap { width: calc(100% - 32px); } .hero { padding: 43px 0; } .hero h1 { font-size: clamp(36px,10vw,48px); } .gallery { padding: 45px 0 52px; } .gallery__counter { display: none; } .gallery-grid { grid-template-columns: 1fr; gap: 15px; } .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .filter { white-space: nowrap; flex: 0 0 auto; margin-right: 13px; padding-right: 8px; } .gallery-card__media { aspect-ratio: 1.6; } .contact { padding: 45px 0; } }
+  @media (max-width: 600px) { .wrap { width: calc(100% - 32px); } .hero { padding: 43px 0; } .hero__display { font-size: clamp(36px,10vw,48px); } .hero__seo-title { font-size: 11.5px; margin-top: 10px; } .gallery { padding: 45px 0 52px; } .gallery__counter { display: none; } .gallery-grid { grid-template-columns: 1fr; gap: 15px; } .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; } .filter { white-space: nowrap; flex: 0 0 auto; margin-right: 13px; padding-right: 8px; } .gallery-card__media { aspect-ratio: 1.6; } .contact { padding: 45px 0; } }
   @media (prefers-reduced-motion: reduce) { .gallery-card img, .gallery-card__arrow { transition: none; } }
 </style>
 

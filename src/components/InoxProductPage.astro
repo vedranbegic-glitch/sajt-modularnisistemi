@@ -100,29 +100,53 @@ const technicalSheetImage = `/images/inox/${technicalSheetPrefix}-tehnicki-list.
 
 const technicalSheetPdf = slugKey.includes('ravni') ? '/inox/ravna-inox-kanalica-tehnicki-list.pdf' : `/inox/${technicalSheetPrefix}-tehnicki-list.pdf`;
 
-const breadcrumbSchema = {
+const breadcrumbs = [
+  { name: 'Početna', path: '/' },
+  { name: 'Proizvodi', path: '/proizvodi/' },
+  { name: 'Inox sistemi odvodnjavanja', path: sectionPath },
+  { name: product.name, path: pagePath },
+];
 
+const productImages = Array.from(
+  new Set([
+    `${SITE_URL}${productImage}`,
+    `${SITE_URL}${product.image}`,
+    ...(product.application ? [`${SITE_URL}${product.application.image}`] : []),
+  ])
+);
+
+const productSchema = {
   '@context': 'https://schema.org',
-
-  '@type': 'BreadcrumbList',
-
-  itemListElement: [
-
-    { '@type': 'ListItem', position: 1, name: 'Početna', item: `${SITE_URL}/` },
-
-    { '@type': 'ListItem', position: 2, name: 'Inox sistemi odvodnjavanja', item: `${SITE_URL}${sectionPath}` },
-
-    { '@type': 'ListItem', position: 3, name: product.name, item: canonical },
-
+  '@type': 'Product',
+  '@id': `${canonical}#product`,
+  name: `${product.h1[0]} ${product.h1[1]}`,
+  description: product.metaDescription,
+  url: canonical,
+  sku: `MS-INOX-${product.number}`,
+  image: productImages,
+  brand: { '@type': 'Brand', name: 'MODULARNI SISTEMI' },
+  manufacturer: { '@id': `${SITE_URL}/#organization` },
+  material: 'Nerđajući čelik Inox AISI 304 / AISI 316',
+  category: 'Inox sistemi odvodnjavanja po meri',
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Materijal', value: 'Inox AISI 304 / AISI 316' },
+    { '@type': 'PropertyValue', name: 'Debljina lima', value: '2.0 mm' },
+    { '@type': 'PropertyValue', name: 'Integrisani pad', value: '0.5% – 1%' },
+    { '@type': 'PropertyValue', name: 'Geometrija i dimenzije', value: 'Po meri prostora' },
   ],
-
+  subjectOf: {
+    '@type': 'DigitalDocument',
+    name: `Tehnički list — ${product.name}`,
+    url: `${SITE_URL}${technicalSheetPdf}`,
+    encodingFormat: 'application/pdf',
+  },
 };
 
 ---
 
-<BaseLayout title={product.metaTitle} description={product.metaDescription} canonical={canonical} ogImage={productImage}>
+<BaseLayout title={product.metaTitle} description={product.metaDescription} canonical={canonical} ogImage={productImage} preloadImage={productImage} breadcrumbs={breadcrumbs}>
 
-  <Fragment slot="head"><script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} /></Fragment>
+  <Fragment slot="head"><script is:inline type="application/ld+json" set:html={JSON.stringify(productSchema)} /></Fragment>
 
   <div class="inox-page">
 
@@ -150,13 +174,13 @@ const breadcrumbSchema = {
 
         <div class="hero-scene">
 
-          <img src={productImage} alt={product.alt} fetchpriority="high" decoding="async" />
+          <img src={productImage} alt={product.alt} fetchpriority="high" decoding="sync" />
 
           <div class="scene-story">
 
             <div class="eyebrow"><i></i> FORMA / KONSTRUKCIJA</div>
 
-            <h2>{imageStory.title}<br /><em>{imageStory.accent}</em></h2>
+            <h2>{imageStory.title} <br /><em>{imageStory.accent}</em></h2>
 
             <p>{imageStory.text}</p>
 
@@ -220,7 +244,7 @@ const breadcrumbSchema = {
 
     <section class="models"><div class="wrap"><div class="section-top"><div><div class="eyebrow"><i></i> INOX / GEOMETRIJE</div><h2>Različite forme. <em>Jedan princip.</em></h2></div><p>Pređite mišem preko naziva za trenutni pregled. Klikom otvorite stranicu izabranog modela.</p></div><div class="model-showcase" data-model-showcase><a class="model-photo" href={`${sectionPath}${product.slug}/`} data-model-link aria-label={`Pogledajte ${product.name}`}><img src={modelImage} alt={product.alt} data-model-image loading="lazy"/><span class="model-photo-bottom"><strong data-model-title>{product.name}</strong><b>↗</b></span></a><div class="model-menu"><div class="menu-caption">IZABERITE GEOMETRIJU <span>01 — 05</span></div>{allForms.map((item,i)=><a class:list={['model-option',{active:item.slug===product.slug}]} data-model-item data-image={heroImages[item.slug] ?? grayImage(item.image)} data-alt={item.alt} data-title={item.name} data-href={`${sectionPath}${item.slug}/`} href={`${sectionPath}${item.slug}/`} aria-label={`Otvorite ${item.name}`}><span class="model-option-number">{String(i+1).padStart(2,'0')}</span><strong>{item.name}</strong><span class="option-link" aria-hidden="true">↗</span></a>)}</div></div></div></section>
 
-    <section class="cta"><div class="wrap cta-grid"><div><div class="eyebrow"><i></i> VAŠA IDEJA JE DOBAR POČETAK</div><h2>Imate geometriju?<br/><em>Razradimo rešenje.</em></h2><p>Fotografija, skica ili dimenzije dovoljni su za početak razgovora.</p></div><div class="cta-actions"><a class="button primary" href={PROJECT_URL}>Pošaljite upit <span>↗</span></a><a href="mailto:kontakt@modularnisistemi.com">kontakt@modularnisistemi.com <span>↗</span></a></div></div></section>
+    <section class="cta"><div class="wrap cta-grid"><div><div class="eyebrow"><i></i> VAŠA IDEJA JE DOBAR POČETAK</div><h2>Imate geometriju? <br/><em>Razradimo rešenje.</em></h2><p>Fotografija, skica ili dimenzije dovoljni su za početak razgovora.</p></div><div class="cta-actions"><a class="button primary" href={PROJECT_URL}>Pošaljite upit <span>↗</span></a><a href="mailto:kontakt@modularnisistemi.com">kontakt@modularnisistemi.com <span>↗</span></a></div></div></section>
 
     <dialog class="sheet-modal" data-sheet-dialog aria-label={`Pregled tehničkog lista — ${product.name}`}>
 

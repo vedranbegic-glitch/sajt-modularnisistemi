@@ -24,9 +24,14 @@ const areas = [
 
 ];
 
+const breadcrumbs = [
+  { name: 'Početna', path: '/' },
+  { name: 'Kontakt', path: '/kontakt/' },
+];
+
 ---
 
-<BaseLayout title="Kontakt i upit za ponudu" description="Kontaktirajte Modularne Sisteme za inox odvodnjavanje, modularne čelične podkonstrukcije, Fire Pit Grill, projektovanje i 3D modelovanje." canonical="https://modularnisistemi.com/kontakt/">
+<BaseLayout title="Kontakt i upit za ponudu" description="Kontaktirajte Modularne Sisteme za inox kanalice po meri, modularne čelične podkonstrukcije, Fire Pit Grill i 3D projektovanje. Saradnja u Srbiji i regionu." canonical="https://modularnisistemi.com/kontakt/" breadcrumbs={breadcrumbs}>
 
   <div class="contact-page">
 
@@ -38,7 +43,7 @@ const areas = [
 
           <div class="eyebrow">MODULARNI SISTEMI / PREMIUM ENGINEERING</div>
 
-          <h1>Imate zadatak.<br /><span>Razradimo rešenje.</span></h1>
+          <h1>Imate zadatak. <br /><span>Razradimo rešenje.</span></h1>
 
           <p>Pošaljite nam ideju, crtež, skicu ili opis problema. Razgovaramo o funkciji, konstrukciji i mogućnostima realizacije.</p>
 
@@ -52,7 +57,7 @@ const areas = [
 
           <div class="study-top"><span>MS / CONTACT STUDY</span><span>01 — 04</span></div>
 
-          <div class="study-middle"><small>PRVI KORAK / VAŠ ZAHTEV</small><strong>Od ideje do<br /><em>rešenja.</em></strong><div class="study-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+          <div class="study-middle"><small>PRVI KORAK / VAŠ ZAHTEV</small><strong>Od ideje do <br /><em>rešenja.</em></strong><div class="study-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
 
           <div class="study-bottom">RAZGOVOR / RAZRADA / REALIZACIJA <span>↗</span></div>
 
@@ -66,7 +71,7 @@ const areas = [
 
       <div class="wrap">
 
-        <div class="section-head"><div><div class="eyebrow">DIREKTNA KOMUNIKACIJA</div><h2>Jednostavan kontakt.<br /><span>Jasan početak.</span></h2></div><p>Za početak su dovoljni osnovni podaci. Detalje ćemo uskladiti kroz razgovor.</p></div>
+        <div class="section-head"><div><div class="eyebrow">DIREKTNA KOMUNIKACIJA</div><h2>Jednostavan kontakt. <br /><span>Jasan početak.</span></h2></div><p>Za početak su dovoljni osnovni podaci. Detalje ćemo uskladiti kroz razgovor.</p></div>
 
         <div class="reach-grid">
 
@@ -124,7 +129,7 @@ const areas = [
 
     </section>
 
-    <section class="areas-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">OBLASTI SARADNJE</div><h2>Različiti zadaci.<br /><span>Jedan pristup.</span></h2></div><p>Naša saradnja ne mora da se uklopi u unapred definisanu kategoriju proizvoda.</p></div><div class="area-list">{areas.map(area => <div class="area"><span class="number">{area.n}</span><strong>{area.title}</strong><p>{area.detail}</p><span class="area-arrow" aria-hidden="true">↗</span></div>)}</div></div></section>
+    <section class="areas-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">OBLASTI SARADNJE</div><h2>Različiti zadaci. <br /><span>Jedan pristup.</span></h2></div><p>Naša saradnja ne mora da se uklopi u unapred definisanu kategoriju proizvoda.</p></div><div class="area-list">{areas.map(area => <div class="area"><span class="number">{area.n}</span><strong>{area.title}</strong><p>{area.detail}</p><span class="area-arrow" aria-hidden="true">↗</span></div>)}</div></div></section>
 
     <section class="last-cta"><div class="wrap last-grid"><div><div class="eyebrow">VAŠ ZADATAK / NAŠA KONSTRUKCIJA</div><h2>Počinjemo od <span>vaše ideje.</span></h2><p>Fotografija, skica ili opis zadatka dovoljni su za početak.</p></div><a class="button primary" href="#upit">Pošaljite upit <b>↗</b></a></div></section>
 

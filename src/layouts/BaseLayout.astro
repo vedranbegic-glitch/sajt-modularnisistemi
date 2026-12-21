@@ -2,14 +2,23 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/global.css';
-import { SITE, CONTACT } from '../data/siteData';
+import manropeLatinWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import manropeLatinExtWoff2 from '@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2?url';
+import { SITE, CONTACT, SOCIAL_LINKS, AREA_SERVED } from '../data/siteData';
+
+export interface BreadcrumbSchemaItem {
+  name: string;
+  path: string;
+}
 
 interface Props {
   title?: string;
   description?: string;
   canonical?: string;
   ogImage?: string;
+  preloadImage?: string;
   noindex?: boolean;
+  breadcrumbs?: BreadcrumbSchemaItem[];
 }
 
 const {
@@ -17,7 +26,9 @@ const {
   description = SITE.description,
   canonical,
   ogImage = '/images/engineering/hero-inox-s-forma-16x9.webp',
+  preloadImage,
   noindex = false,
+  breadcrumbs,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
@@ -26,56 +37,98 @@ const socialImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogIm
 const robotsContent = noindex ? 'noindex, follow' : 'index, follow';
 const schemaPhone = CONTACT.phoneFormatted || CONTACT.phone;
 
+const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+const breadcrumbNode =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@type': 'BreadcrumbList',
+        '@id': breadcrumbId,
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.path.startsWith('http')
+            ? crumb.path
+            : new URL(crumb.path, SITE.url).href,
+        })),
+      }
+    : null;
+
+const graphNodes: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: SITE.url,
+    slogan: SITE.tagline,
+    email: CONTACT.generalEmail,
+    telephone: schemaPhone,
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE.url}/#logo`,
+      url: `${SITE.url}/images/brand/logo.svg`,
+      contentUrl: `${SITE.url}/images/brand/logo.svg`,
+      width: 160,
+      height: 48,
+      caption: SITE.name,
+    },
+    image: `${SITE.url}/android-chrome-512x512.png`,
+    sameAs: SOCIAL_LINKS,
+    areaServed: AREA_SERVED,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: schemaPhone,
+        contactType: 'technical support',
+        email: CONTACT.projectEmail,
+        areaServed: ['RS', 'BA', 'ME', 'HR'],
+        availableLanguage: ['sr', 'bs', 'hr'],
+      },
+      {
+        '@type': 'ContactPoint',
+        telephone: schemaPhone,
+        contactType: 'customer service',
+        email: CONTACT.generalEmail,
+        areaServed: ['RS', 'BA', 'ME', 'HR'],
+        availableLanguage: ['sr', 'bs', 'hr'],
+      },
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    description: SITE.description,
+    publisher: {
+      '@id': `${SITE.url}/#organization`,
+    },
+    inLanguage: 'sr-RS',
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: pageTitle,
+    description: description,
+    isPartOf: {
+      '@id': `${SITE.url}/#website`,
+    },
+    about: {
+      '@id': `${SITE.url}/#organization`,
+    },
+    ...(breadcrumbNode ? { breadcrumb: { '@id': breadcrumbId } } : {}),
+    inLanguage: 'sr-RS',
+  },
+];
+
+if (breadcrumbNode) {
+  graphNodes.push(breadcrumbNode);
+}
+
 const schemaData = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${SITE.url}/#organization`,
-      name: SITE.name,
-      url: SITE.url,
-      slogan: SITE.tagline,
-      email: CONTACT.generalEmail,
-      telephone: schemaPhone,
-      logo: `${SITE.url}/favicon.svg`,
-      contactPoint: [
-        {
-          '@type': 'ContactPoint',
-          telephone: schemaPhone,
-          contactType: 'technical support',
-          email: CONTACT.projectEmail,
-        },
-        {
-          '@type': 'ContactPoint',
-          telephone: schemaPhone,
-          contactType: 'customer service',
-          email: CONTACT.generalEmail,
-        },
-      ],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE.url}/#website`,
-      url: SITE.url,
-      name: SITE.name,
-      description: SITE.description,
-      publisher: {
-        '@id': `${SITE.url}/#organization`,
-      },
-      inLanguage: 'sr-RS',
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
-      name: pageTitle,
-      description: description,
-      isPartOf: {
-        '@id': `${SITE.url}/#website`,
-      },
-      inLanguage: 'sr-RS',
-    },
-  ],
+  '@graph': graphNodes,
 };
 ---
 
@@ -84,6 +137,13 @@ const schemaData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Preload lokalnih fontova i glavne LCP slike -->
+    <link rel="preload" as="font" type="font/woff2" href={manropeLatinWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={manropeLatinExtWoff2} crossorigin />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    )}
 
     <!-- KOMPLETAN FAVICON PAKET ZA SVE UREĐAJE, GOOGLE I APPLE -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -120,7 +180,7 @@ const schemaData = {
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
 
-    <!-- Dodatni tagovi iz stranice (npr. BreadcrumbList JSON-LD) -->
+    <!-- Dodatni tagovi iz stranice (npr. Product ili Service JSON-LD) -->
     <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col bg-[#f6f7f9] text-[#07111e] selection:bg-accent selection:text-white">

@@ -5,9 +5,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 
 
-const title = 'Fire Pit Grill — ložište i roštilj';
+const title = 'Fire Pit Grill — baštensko ložište i planča roštilj';
 
-const description = 'Fire Pit Grill: čelično ložište i roštilj za dvorište, vikendicu i otvoreni prostor. Pogledajte proizvod i pošaljite upit za dimenzije, izvedbu i cenu.';
+const description = 'Fire Pit Grill: čelično baštensko ložište sa pločom za pečenje (planča roštilj) za dvorište, terasu i vikendicu. Dimenzije, izvedba i ponuda na upit.';
 
 const primaryImage = '/images/fire-pit/fire-pit-grill-terasa-vatra-sumrak.webp';
 
@@ -51,19 +51,36 @@ const applications = [
 
 
 
+const breadcrumbs = [
+  { name: 'Početna', path: '/' },
+  { name: 'Proizvodi', path: '/proizvodi/' },
+  { name: 'Fire Pit Grill', path: '/fire-pit-grill/' },
+];
+
 const schema = {
 
   '@context': 'https://schema.org',
 
   '@type': 'Product',
 
+  '@id': 'https://modularnisistemi.com/fire-pit-grill/#product',
+
   name: 'Fire Pit Grill',
 
   description,
 
-  image: `https://modularnisistemi.com${primaryImage}`,
+  url: 'https://modularnisistemi.com/fire-pit-grill/',
 
-  brand: { '@type': 'Brand', name: 'Modularni Sistemi' },
+  image: [
+    `https://modularnisistemi.com${primaryImage}`,
+    `https://modularnisistemi.com${detailImage}`,
+  ],
+
+  brand: { '@type': 'Brand', name: 'MODULARNI SISTEMI' },
+
+  manufacturer: { '@id': 'https://modularnisistemi.com/#organization' },
+
+  material: 'Čelik',
 
   category: 'Vatrišta i roštilji za otvoreni prostor',
 
@@ -73,7 +90,7 @@ const schema = {
 
 
 
-<BaseLayout title={title} description={description} ogImage={primaryImage}>
+<BaseLayout title={title} description={description} ogImage={primaryImage} preloadImage={detailImage} breadcrumbs={breadcrumbs}>
 
   <Fragment slot="head">
 
@@ -93,7 +110,9 @@ const schema = {
 
           <p class="eyebrow">MODULARNI SISTEMI / PREMIUM ENGINEERING</p>
 
-          <h1 id="firepit-title">Fire Pit Grill.<br /><span>Vatra koja okuplja.</span></h1>
+          <p class="hero__display">Fire Pit Grill. <br /><span>Vatra koja okuplja.</span></p>
+
+          <h1 id="firepit-title" class="hero__seo-title">Fire Pit Grill — čelično ložište sa pločom za pečenje</h1>
 
           <p class="hero__lead">Čelično ložište i roštilj za dvorište i vikendicu. Centralna vatra i roštiljska ploča povezuju pripremu hrane i okupljanje na otvorenom.</p>
 
@@ -111,7 +130,7 @@ const schema = {
 
         <a class="hero__visual" href="#proizvod" aria-label="Istražite Fire Pit Grill">
 
-          <img src={detailImage} alt="Fire Pit Grill — čelično ložište sa vatrom" width="1200" height="800" fetchpriority="high" />
+          <img src={detailImage} alt="Fire Pit Grill — čelično ložište sa vatrom" width="1200" height="800" fetchpriority="high" decoding="sync" />
 
           <span class="visual__top">MS / PRODUCT STUDY <span>FPG / 01</span></span>
 
@@ -133,7 +152,7 @@ const schema = {
 
         <div class="section-header">
 
-          <div><p class="eyebrow eyebrow--orange">PROIZVOD / KONCEPT</p><h2 id="intro-title">Jedan proizvod.<br /><span>Više razloga za okupljanje.</span></h2></div>
+          <div><p class="eyebrow eyebrow--orange">PROIZVOD / KONCEPT</p><h2 id="intro-title">Jedan proizvod. <br /><span>Više razloga za okupljanje.</span></h2></div>
 
           <p>Fire Pit Grill povezuje funkciju otvorenog ložišta sa pripremom hrane. Konstrukcija i izgled čine ga prepoznatljivim elementom dvorišta, terase ili drugog prostora na otvorenom.</p>
 
@@ -171,7 +190,7 @@ const schema = {
 
         <div class="section-header">
 
-          <div><p class="eyebrow eyebrow--orange">PRECIZNOST U DETALJU</p><h2 id="detail-title">Konstrukcija koja<br /><span>govori za sebe.</span></h2></div>
+          <div><p class="eyebrow eyebrow--orange">PRECIZNOST U DETALJU</p><h2 id="detail-title">Konstrukcija koja <br /><span>govori za sebe.</span></h2></div>
 
           <p>Materijal, oblik i vidljivi detalji. Upoznajte proizvod kroz postojeće fotografije, od njegovog čeličnog tela do otvorenog plamena.</p>
 
@@ -219,7 +238,7 @@ const schema = {
 
       <div class="wrap contact-band__inner">
 
-        <div><p class="eyebrow eyebrow--orange">VAŠA IDEJA JE DOBAR POČETAK</p><h2 id="contact-title">Imate prostor?<br /><span>Razradimo rešenje.</span></h2><p>Pošaljite fotografiju, skicu ili kratak opis onoga što želite.</p></div>
+        <div><p class="eyebrow eyebrow--orange">VAŠA IDEJA JE DOBAR POČETAK</p><h2 id="contact-title">Imate prostor? <br /><span>Razradimo rešenje.</span></h2><p>Pošaljite fotografiju, skicu ili kratak opis onoga što želite.</p></div>
 
         <div class="contact-band__links"><a class="button button--primary" href={inquiryURL}>Pošaljite upit <span aria-hidden="true">↗</span></a><a class="email-link" href="mailto:kontakt@modularnisistemi.com">kontakt@modularnisistemi.com <span aria-hidden="true">↗</span></a></div>
 
@@ -255,11 +274,13 @@ const schema = {
 
   .hero__copy{padding:25px 0 48px}
 
-  .hero h1{font-size:clamp(38px,4.1vw,64px);letter-spacing:-.052em;line-height:1.08;font-weight:800;margin-top:24px}
+  .hero__display{font-size:clamp(38px,4.1vw,64px);letter-spacing:-.052em;line-height:1.08;font-weight:800;margin-top:24px}
 
-  .hero h1 span,.section-header h2 span,.contact-band h2 span{color:var(--orange)}
+  .hero__display span,.section-header h2 span,.contact-band h2 span{color:var(--orange)}
 
-  .hero__lead{font-size:14px;line-height:1.8;color:#b8c8d4;max-width:445px;margin-top:22px!important}
+  .hero__seo-title{font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:.01em;color:#91a8b8;max-width:445px;margin-top:13px}
+
+  .hero__lead{font-size:14px;line-height:1.8;color:#b8c8d4;max-width:445px;margin-top:11px!important}
 
   .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 
@@ -379,9 +400,9 @@ const schema = {
 
   .email-link{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #466273;padding:4px 0 10px;color:#bacdd7;text-decoration:none;font-size:11px;overflow-wrap:anywhere}
 
-  @media(max-width:900px){.hero__grid{gap:25px;min-height:485px}.hero__visual{height:445px}.hero h1{font-size:clamp(34px,4.3vw,50px)}.section-header{gap:25px}.intro__list{padding:20px}}
+  @media(max-width:900px){.hero__grid{gap:25px;min-height:485px}.hero__visual{height:445px}.hero__display{font-size:clamp(34px,4.3vw,50px)}.section-header{gap:25px}.intro__list{padding:20px}}
 
-  @media(max-width:700px){.wrap,.hero .wrap{width:calc(100% - 28px)}.hero{padding-top:25px}.hero__grid,.section-header,.intro__layout,.photo-grid,.uses__grid,.contact-band__inner{grid-template-columns:1fr}.hero__grid{gap:0;min-height:0}.hero__copy{padding:10px 0 24px}.hero h1{font-size:clamp(34px,9vw,44px);margin-top:17px}.hero__lead{font-size:13px;margin-top:15px!important}.microline{margin-top:24px!important}.hero__visual{height:auto;aspect-ratio:1.15}.hero__rail{grid-template-columns:1fr;margin-top:20px}.hero__rail span{padding:10px 0;border-right:0;border-bottom:1px solid #243b49}.hero__rail span:last-child{border-bottom:0}.section--light,.section--dark{padding:48px 0 56px}.section-header{gap:14px;margin-bottom:22px}.section-header h2{font-size:clamp(28px,8vw,35px)}.section-header>p{justify-self:start}.intro__image{min-height:270px}.intro__list{padding:22px}.photo-card__image{aspect-ratio:1.4}.use{min-height:0}.contact-band{padding:48px 0}.contact-band__inner{gap:26px}.contact-band__links{max-width:none}}
+  @media(max-width:700px){.wrap,.hero .wrap{width:calc(100% - 28px)}.hero{padding-top:25px}.hero__grid,.section-header,.intro__layout,.photo-grid,.uses__grid,.contact-band__inner{grid-template-columns:1fr}.hero__grid{gap:0;min-height:0}.hero__copy{padding:10px 0 24px}.hero__display{font-size:clamp(34px,9vw,44px);margin-top:17px}.hero__seo-title{font-size:11.5px;margin-top:10px}.hero__lead{font-size:13px;margin-top:10px!important}.microline{margin-top:24px!important}.hero__visual{height:auto;aspect-ratio:1.15}.hero__rail{grid-template-columns:1fr;margin-top:20px}.hero__rail span{padding:10px 0;border-right:0;border-bottom:1px solid #243b49}.hero__rail span:last-child{border-bottom:0}.section--light,.section--dark{padding:48px 0 56px}.section-header{gap:14px;margin-bottom:22px}.section-header h2{font-size:clamp(28px,8vw,35px)}.section-header>p{justify-self:start}.intro__image{min-height:270px}.intro__list{padding:22px}.photo-card__image{aspect-ratio:1.4}.use{min-height:0}.contact-band{padding:48px 0}.contact-band__inner{gap:26px}.contact-band__links{max-width:none}}
 
   @media(max-width:370px){.actions .button{flex:1;gap:8px;font-size:10px;padding-inline:10px}.hero__visual{height:auto;aspect-ratio:1.05}}
 

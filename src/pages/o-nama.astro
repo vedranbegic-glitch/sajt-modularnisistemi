@@ -30,6 +30,11 @@ const disciplines = [
 
 ];
 
+const breadcrumbs = [
+  { name: 'Početna', path: '/' },
+  { name: 'O nama', path: '/o-nama/' },
+];
+
 ---
 
 
@@ -38,11 +43,13 @@ const disciplines = [
 
   title="O nama · Inženjering i proizvodnja"
 
-  description="Modularni Sistemi — inox sistemi odvodnjavanja, modularne čelične podkonstrukcije i Fire Pit Grill. Projektovanje i 3D modelovanje proizvoda i sklopova."
+  description="Modularni Sistemi — inženjering, 3D modelovanje, inox sistemi odvodnjavanja i čelične podkonstrukcije po meri za klijente u Srbiji, BiH, Crnoj Gori i Hrvatskoj."
 
   canonical="https://modularnisistemi.com/o-nama/"
 
   ogImage="/images/inox/s-forma-tehnicki-list.webp"
+
+  breadcrumbs={breadcrumbs}
 
 >
 
@@ -102,7 +109,7 @@ const disciplines = [
 
         <div class="section-heading">
 
-          <div><div class="eyebrow">NAŠ PRISTUP</div><h2 id="statement-title">Ne polazimo od šablona.<br /><span>Polazimo od zadatka.</span></h2></div>
+          <div><div class="eyebrow">NAŠ PRISTUP</div><h2 id="statement-title">Ne polazimo od šablona. <br /><span>Polazimo od zadatka.</span></h2></div>
 
           <p>Svaki prostor, proces ili proizvod postavlja drugačije zahteve. Naš pristup je da prvo razumemo funkciju, a zatim razvijemo odgovarajuću konstrukciju.</p>
 
@@ -110,7 +117,7 @@ const disciplines = [
 
         <div class="principle-grid">
 
-          <article class="principle-primary"><span class="mini">01 / OSNOVNI PRINCIP</span><h3>Sistem se prilagođava prostoru.<br /><em>Ne prostor sistemu.</em></h3><p>Geometrija, materijal i detalji izrade određuju se prema nameni — umesto prilagođavanja projekta unapred zadatom obliku.</p></article>
+          <article class="principle-primary"><span class="mini">01 / OSNOVNI PRINCIP</span><h3>Sistem se prilagođava prostoru. <br /><em>Ne prostor sistemu.</em></h3><p>Geometrija, materijal i detalji izrade određuju se prema nameni — umesto prilagođavanja projekta unapred zadatom obliku.</p></article>
 
           <div class="principle-stack"><article><span class="mini">02 / PRECIZNOST</span><h3>Detalj ima svoju funkciju.</h3><p>Posebnu pažnju posvećujemo spojevima, završecima, osloncima i načinu montaže.</p></article><article><span class="mini">03 / FLEKSIBILNOST</span><h3>Od proizvoda do posebnog rešenja.</h3><p>Jednako ozbiljno pristupamo razradi sistema i pojedinačnog tehničkog zadatka.</p></article></div>
 
@@ -126,7 +133,7 @@ const disciplines = [
 
       <div class="wrap">
 
-        <div class="section-heading"><div><div class="eyebrow">OBLASTI RADA</div><h2 id="capabilities-title">Različiti zadaci.<br /><span>Jedan inženjerski pristup.</span></h2></div><p>Naš rad nije ograničen na jedan proizvodni program. Iza svake oblasti stoje konstrukcija, razrada i primena.</p></div>
+        <div class="section-heading"><div><div class="eyebrow">OBLASTI RADA</div><h2 id="capabilities-title">Različiti zadaci. <br /><span>Jedan inženjerski pristup.</span></h2></div><p>Naš rad nije ograničen na jedan proizvodni program. Iza svake oblasti stoje konstrukcija, razrada i primena.</p></div>
 
         <div class="discipline-list">
 
@@ -148,7 +155,7 @@ const disciplines = [
 
       <div class="wrap">
 
-        <div class="section-heading"><div><div class="eyebrow">NAČIN RADA</div><h2 id="process-title">Prvo razumevanje.<br /><span>Zatim realizacija.</span></h2></div><p>Jasan sled od prve informacije do izrade. Obim tehničke razrade prilagođavamo složenosti zadatka.</p></div>
+        <div class="section-heading"><div><div class="eyebrow">NAČIN RADA</div><h2 id="process-title">Prvo razumevanje. <br /><span>Zatim realizacija.</span></h2></div><p>Jasan sled od prve informacije do izrade. Obim tehničke razrade prilagođavamo složenosti zadatka.</p></div>
 
         <div class="steps">{steps.map((step) => (<article class="step"><span class="step-num">{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></article>))}</div>
 
@@ -158,7 +165,7 @@ const disciplines = [
 
 
 
-    <section class="about-cta" aria-labelledby="cta-title"><div class="wrap cta-grid"><div><div class="eyebrow">VAŠ ZADATAK / NAŠA KONSTRUKCIJA</div><h2 id="cta-title">Imate ideju?<br /><span>Razradimo rešenje.</span></h2><p>Fotografija, skica, crtež ili opis problema dovoljni su za početak razgovora.</p></div><div class="cta-links"><a class="button-primary" href="/kontakt/">Pošaljite upit <span aria-hidden="true">↗</span></a><a class="email-link" href="mailto:kontakt@modularnisistemi.com">kontakt@modularnisistemi.com <span aria-hidden="true">↗</span></a></div></div></section>
+    <section class="about-cta" aria-labelledby="cta-title"><div class="wrap cta-grid"><div><div class="eyebrow">VAŠ ZADATAK / NAŠA KONSTRUKCIJA</div><h2 id="cta-title">Imate ideju? <br /><span>Razradimo rešenje.</span></h2><p>Fotografija, skica, crtež ili opis problema dovoljni su za početak razgovora.</p></div><div class="cta-links"><a class="button-primary" href="/kontakt/">Pošaljite upit <span aria-hidden="true">↗</span></a><a class="email-link" href="mailto:kontakt@modularnisistemi.com">kontakt@modularnisistemi.com <span aria-hidden="true">↗</span></a></div></div></section>
 
   </div>
 
