@@ -1,0 +1,1095 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BuyerGuide from '../../components/BuyerGuide.astro';
+import { AREA_SERVED, CONTACT } from '../../data/siteData';
+import { UVC_CATEGORIES, IMLEK_PROOF, INVITRO_LAB_PROOF, UVC_FAQ } from '../../data/uvcSystems';
+
+const canonicalURL = 'https://modularnisistemi.com/uv-c-sistemi/';
+const inquiryURL = '/posaljite-upit/?oblast=uv-c#forma';
+const heroImage = '/images/uv-c/uv-c-tunel-na-transporteru.webp';
+
+const breadcrumbs = [
+  { name: 'Početna', path: '/' },
+  { name: 'Proizvodi', path: '/proizvodi/' },
+  { name: 'UV-C sistemi za dezinfekciju', path: '/uv-c-sistemi/' },
+];
+
+const uvcSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Product',
+      '@id': `${canonicalURL}#product`,
+      name: 'Industrijski i HVAC UV-C sistemi za dezinfekciju vazduha, površina i ambalaže',
+      description:
+        'UV-C tuneli za transportne trake, UV-Smart moduli za linije pakovanja, zatvoreni protočni UV-C uređaji (UV-G 200, UV-Hunter), direktne lampe, mobilni tornjevi i HVAC UV-C sistemi.',
+      url: canonicalURL,
+      image: [
+        'https://modularnisistemi.com/images/uv-c/uv-c-tunel-na-transporteru.webp',
+        'https://modularnisistemi.com/images/uv-c/uv-smart-proizvodna-linija.webp',
+        'https://modularnisistemi.com/images/uv-c/uv-hunter.webp',
+        'https://modularnisistemi.com/images/uv-c/uv-g-200.webp',
+        'https://modularnisistemi.com/images/uv-c/uv-modul-air-ugradnja-u-ventilacioni-kanal.webp',
+      ],
+      brand: { '@type': 'Brand', name: 'MODULARNI SISTEMI' },
+      manufacturer: { '@id': 'https://modularnisistemi.com/#organization' },
+      material: 'Nerđajući čelik Inox AISI 304',
+      category: 'Industrijski UV-C sistemi za dezinfekciju',
+      additionalProperty: [
+        { '@type': 'PropertyValue', name: 'Talasna dužina', value: '253,7 nm (germicidni UV-C spektar bez ozona)' },
+        { '@type': 'PropertyValue', name: 'Terenski dokaz (AD Imlek, 530 m³)', value: '99,00% redukcija kolonija plesni u vazduhu' },
+        { '@type': 'PropertyValue', name: 'Laboratorijski dokaz (SRPS ISO/IEC 17025)', value: '-87,6% koliformnih mikroorganizama i -85,6% Enterobacteriaceae' },
+      ],
+    },
+    {
+      '@type': 'Service',
+      '@id': `${canonicalURL}#service`,
+      name: 'Proračun UV-C doze, projektovanje i izrada UV-C sistema po meri pogona',
+      provider: { '@id': 'https://modularnisistemi.com/#organization' },
+      areaServed: AREA_SERVED,
+      serviceType: 'Dimenzionisanje i proizvodnja industrijskih i HVAC UV-C sistema za dezinfekciju',
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="UV-C sistemi za dezinfekciju u industriji i HVAC"
+  description="Industrijski UV-C sistemi za dezinfekciju: UV-C tuneli za trake, moduli za punilice, protočni uređaji (UV-G 200, UV-Hunter) i HVAC sistemi. Dokazano: 99% manje plesni (AD Imlek) i ISO 17025 izveštaji."
+  canonical={canonicalURL}
+  ogImage={heroImage}
+  preloadImage={heroImage}
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(uvcSchema)} />
+  </Fragment>
+
+  <div class="uvc-page">
+    <!-- 01 / HERO -->
+    <section class="uvc-hero" aria-labelledby="uvc-seo-title">
+      <div class="uvc-wrap uvc-hero__grid">
+        <div class="uvc-hero__copy">
+          <p class="uvc-eyebrow"><span></span> MODULARNI SISTEMI · INDUSTRIJSKA HIGIJENA (253,7 nm)</p>
+          <p class="uvc-hero__display">UV-C dezinfekcija. <br /><em>Dokazana u pogonu.</em></p>
+          <h1 id="uvc-seo-title" class="uvc-hero__h1">
+            Industrijski i HVAC UV-C sistemi za dezinfekciju vazduha, površina, sirovina i ambalaže
+          </h1>
+          <p class="uvc-hero__lead">
+            Projektujemo i izrađujemo inox UV-C tunele za transportne trake, module za mašine za pakovanje, zatvorene protočne uređaje za rad u prisustvu ljudi i HVAC UV-C sekcije za klijente u Srbiji i regionu.
+          </p>
+          <div class="uvc-actions">
+            <a class="uvc-btn uvc-btn--primary" href={inquiryURL}>
+              Zatražite proračun UV-C sistema <span aria-hidden="true">↗</span>
+            </a>
+            <a class="uvc-btn uvc-btn--secondary" href="#dokazani-rezultati">
+              Laboratorijski rezultati <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div class="uvc-hero__metrics">
+            <div><strong>99,00%</strong><span>manje plesni u komori 530 m³ (AD Imlek)</span></div>
+            <div><strong>-87,6%</strong><span>koliformnih bakterija (ISO/IEC 17025)</span></div>
+          </div>
+        </div>
+
+        <a class="uvc-hero__visual" href="#kategorije-sistema" aria-label="Pogledajte kategorije UV-C sistema">
+          <img
+            src={heroImage}
+            alt="Inox UV-C tunel za dezinfekciju na industrijskoj transportnoj traci"
+            width="1400"
+            height="933"
+            fetchpriority="high"
+            decoding="sync"
+          />
+          <div class="uvc-hero__overlay-top">
+            <span>MS / UV-C PROGRAM</span>
+            <span>01 — 05 KATEGORIJA</span>
+          </div>
+          <div class="uvc-hero__overlay-bottom">
+            <div>
+              <small>BEZ HEMIKALIJA I TERMIČKOG OŠTEĆENJA</small>
+              <strong>Inox UV-C sistemi po meri linije i prostora</strong>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="uvc-wrap uvc-hero__strip">
+        <a href="#uv-c-tuneli"><span>01</span> UV-C tuneli za trake</a>
+        <a href="#industrijski-uv-c-moduli"><span>02</span> Moduli za punilice</a>
+        <a href="#zatvoreni-protocni-uv-c-uredjaji"><span>03</span> Protočni uređaji (24/7)</a>
+        <a href="#direktne-uv-c-lampe-i-mobilni-tornjevi"><span>04</span> Direktne lampe i tornjevi</a>
+        <a href="#hvac-uv-c-sistemi"><span>05</span> HVAC i čiste sobe</a>
+      </div>
+    </section>
+
+    <!-- 02 / LABORATORIJSKI I TERENSKI DOKAZANI REZULTATI -->
+    <section class="uvc-proof" id="dokazani-rezultati" aria-labelledby="uvc-proof-heading">
+      <div class="uvc-wrap">
+        <header class="uvc-sec-head">
+          <div>
+            <p class="uvc-eyebrow"><span></span> MERLJIVA MIKROBIOLOŠKA REDUKCIJA</p>
+            <h2 id="uvc-proof-heading">Laboratorijski i terenski <br /><em>dokazani rezultati.</em></h2>
+          </div>
+          <p>
+            Efikasnost naših UV-C sistema nije zasnovana na kataloškim procenama, već na zvaničnim izveštajima akreditovane laboratorije i višegodišnjem radu u mlekarskoj i prehrambenoj industriji.
+          </p>
+        </header>
+
+        <div class="uvc-proof__grid">
+          <!-- KARTICA 1: AD IMLEK -->
+          <article class="proof-card proof-card--imlek">
+            <div class="proof-card__top">
+              <span class="proof-tag">{IMLEK_PROOF.badge}</span>
+              <span class="proof-code">UV-G 200 · 530 m³</span>
+            </div>
+
+            <div class="proof-metric-box">
+              <strong class="proof-big-num">{IMLEK_PROOF.metric}</strong>
+              <span class="proof-big-label">{IMLEK_PROOF.metricLabel}</span>
+            </div>
+
+            <h3>{IMLEK_PROOF.client}</h3>
+            <p class="proof-facility">{IMLEK_PROOF.facility}</p>
+            <p class="proof-desc">{IMLEK_PROOF.summary}</p>
+
+            <div class="proof-photo-strip">
+              <img
+                src="/images/uv-c/uv-g-200-komora-za-zrenje.webp"
+                alt="Aparat UV-G 200 u komori za sušenje i zrenje sira"
+                width="640"
+                height="380"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <div class="proof-docs">
+              <a href={IMLEK_PROOF.pdfHref} target="_blank" rel="noopener noreferrer" class="proof-doc-link">
+                <span>{IMLEK_PROOF.pdfLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- KARTICA 2: IN VITRO LAB (SRPS ISO/IEC 17025) -->
+          <article class="proof-card proof-card--lab">
+            <div class="proof-card__top">
+              <span class="proof-tag">{INVITRO_LAB_PROOF.badge}</span>
+              <span class="proof-code">IZVEŠTAJI 622 & 624</span>
+            </div>
+
+            <h3>Površinska UV-C dezinfekcija u prehrambenoj industriji</h3>
+            <p class="proof-facility">{INVITRO_LAB_PROOF.labName}</p>
+            <p class="proof-desc">{INVITRO_LAB_PROOF.sampleInfo}.</p>
+
+            <div class="proof-table-wrap" role="region" aria-label="Uporedna tabela mikrobioloških rezultata pre i posle UV-C tretmana">
+              <table class="proof-table">
+                <thead>
+                  <tr>
+                    <th>Ispitivani parametar</th>
+                    <th>Pre UV</th>
+                    <th>Posle UV</th>
+                    <th>Efekat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {INVITRO_LAB_PROOF.rows.map((row) => (
+                    <tr>
+                      <td>
+                        <strong>{row.parameter}</strong>
+                        <small>{row.method}</small>
+                      </td>
+                      <td class="num-before">{row.beforeUv}</td>
+                      <td class="num-after">{row.afterUv}</td>
+                      <td class="num-delta"><span>{row.reduction}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p class="proof-legal-note">
+              Izveštaji o ispitivanju dostupni su na uvid u celini u originalnom PDF formatu akreditovane laboratorije:
+            </p>
+            <div class="proof-docs proof-docs--dual">
+              <a href={INVITRO_LAB_PROOF.pdfBeforeHref} target="_blank" rel="noopener noreferrer" class="proof-doc-link">
+                <span>{INVITRO_LAB_PROOF.pdfBeforeLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a href={INVITRO_LAB_PROOF.pdfAfterHref} target="_blank" rel="noopener noreferrer" class="proof-doc-link">
+                <span>{INVITRO_LAB_PROOF.pdfAfterLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / PET KATEGORIJA UV-C SISTEMA SA FOTOGRAFIJAMA -->
+    <section class="uvc-catalog" id="kategorije-sistema" aria-labelledby="uvc-cat-heading">
+      <div class="uvc-wrap">
+        <header class="uvc-sec-head">
+          <div>
+            <p class="uvc-eyebrow"><span></span> PROIZVODNI PROGRAM · 5 KATEGORIJA</p>
+            <h2 id="uvc-cat-heading">Rešenja prema procesu, <br /><em>prostoru i protoku.</em></h2>
+          </div>
+          <p>
+            Od otvorenih tunela na brzim linijama pakovanja do zatvorenih komora za stalan rad uz prisustvo zaposlenih i centralnih HVAC kanala.
+          </p>
+        </header>
+
+        <div class="uvc-categories">
+          {UVC_CATEGORIES.map((cat) => (
+            <article class="uvc-cat" id={cat.id}>
+              <div class="uvc-cat__media">
+                <div class="uvc-cat__main-img">
+                  <img
+                    src={cat.primaryImage}
+                    alt={cat.primaryAlt}
+                    width="960"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="uvc-cat__badge">{cat.number} / {cat.code}</span>
+                </div>
+
+                {cat.secondaryImages.length > 0 && (
+                  <div class:list={['uvc-cat__thumbs', `uvc-cat__thumbs--${cat.secondaryImages.length}`]}>
+                    {cat.secondaryImages.map((img) => (
+                      <figure class="uvc-thumb">
+                        <img src={img.src} alt={img.alt} width="460" height="320" loading="lazy" decoding="async" />
+                        <figcaption>{img.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div class="uvc-cat__body">
+                <span class="uvc-cat__code">KATEGORIJA {cat.number} · {cat.code}</span>
+                <h3>{cat.title}</h3>
+                <p class="uvc-cat__subtitle">{cat.subtitle}</p>
+                <p class="uvc-cat__desc">{cat.description}</p>
+
+                <ul class="uvc-cat__highlights">
+                  {cat.highlights.map((h) => (
+                    <li>{h}</li>
+                  ))}
+                </ul>
+
+                <div class="uvc-cat__tags">
+                  {cat.applications.map((app) => (
+                    <span>{app}</span>
+                  ))}
+                </div>
+
+                <a class="uvc-cat__cta" href={inquiryURL}>
+                  <span>Zatražite dimenzionisanje i ponudu</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / DIREKTAN CTA ZA PRORAČUN I DIMENZIONISANJE -->
+    <section class="uvc-sizing" aria-labelledby="uvc-sizing-title">
+      <div class="uvc-wrap uvc-sizing__grid">
+        <div>
+          <p class="uvc-eyebrow uvc-eyebrow--light"><span></span> INŽENJERSKI PRORAČUN UV-C DOZE</p>
+          <h2 id="uvc-sizing-title">Dimenzionisanje prema zapremini <br /><em>prostora ili kapacitetu linije.</em></h2>
+          <p>
+            Ne prodajemo tipske lampe bez provere efekta. Pošaljite nam osnovne parametre vašeg pogona i naš inženjerski tim izračunava potrebnu UV-C snagu, broj modula i način ugradnje.
+          </p>
+          <div class="uvc-sizing__params">
+            <div><small>ZA KOMORE I HALE</small><strong>Zapremina (m³), visina, temperatura i režim rada (prisustvo ljudi)</strong></div>
+            <div><small>ZA TRAKE I PUNILICE</small><strong>Širina i brzina trake (m/min), vrsta proizvoda ili ambalaže</strong></div>
+            <div><small>ZA HVAC SISTEME</small><strong>Presek kanala (mm), protok vazduha (m³/h) i klasa čistoće</strong></div>
+          </div>
+        </div>
+
+        <aside class="uvc-sizing__box">
+          <span>BRZI INŽENJERSKI UPIT</span>
+          <h3>Pošaljite parametre ili skicu linije.</h3>
+          <p>Odgovaramo sa predlogom konfiguracije za pogone u Srbiji, Hrvatskoj, BiH, Crnoj Gori i Sloveniji.</p>
+          <a class="uvc-btn uvc-btn--primary uvc-btn--full" href={inquiryURL}>
+            Zatražite proračun UV-C sistema <span aria-hidden="true">↗</span>
+          </a>
+          <a class="uvc-sizing__phone" href={`tel:${CONTACT.phoneFormatted}`}>
+            Direktne konsultacije: <strong>{CONTACT.phone}</strong>
+          </a>
+          <a class="uvc-sizing__mail" href={`mailto:${CONTACT.projectEmail}`}>
+            {CONTACT.projectEmail} <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 05 / TEHNIČKI FAQ -->
+    <BuyerGuide
+      title="Tehnička pitanja o UV-C dezinfekciji u industriji"
+      intro="Pravilan izbor između zatvorenih protočnih komora, direktnog zračenja, linijskih tunela i HVAC sekcija zavisi od prisustva zaposlenih, brzine procesa i ciljne mikrobiološke redukcije."
+      items={UVC_FAQ}
+      links={[
+        { label: 'Zatražite proračun UV-C sistema', href: inquiryURL },
+        { label: 'Projektovanje i 3D integracija na mašine', href: '/projektovanje-i-3d-modelovanje/' },
+        { label: 'Svi proizvodni programi', href: '/proizvodi/' },
+      ]}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .uvc-page {
+    --navy: #061824;
+    --deep: #04121c;
+    --panel: #0b2434;
+    --ink: #0f2433;
+    --orange: #ff6900;
+    --muted: #5b7180;
+    background: #f2f5f7;
+    color: var(--ink);
+    font-family: Manrope, Montserrat, system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  .uvc-page *, .uvc-page *::before, .uvc-page *::after { box-sizing: border-box; }
+  .uvc-page :is(h1, h2, h3, p, figure, ul) { margin: 0; }
+  .uvc-page a { text-decoration: none; }
+  .uvc-page em { font-style: normal; color: var(--orange); }
+
+  .uvc-wrap {
+    width: min(1260px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .uvc-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c95206;
+  }
+
+  .uvc-hero .uvc-eyebrow,
+  .uvc-eyebrow--light {
+    color: #ff9c59;
+  }
+
+  .uvc-eyebrow span {
+    width: 20px;
+    height: 2px;
+    background: var(--orange);
+    flex: none;
+  }
+
+  /* HERO */
+  .uvc-hero {
+    background: radial-gradient(ellipse at 72% 24%, #113244 0%, var(--navy) 52%, var(--deep) 100%);
+    color: #fff;
+    padding-top: 34px;
+  }
+
+  .uvc-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 40px;
+    align-items: center;
+    padding-bottom: 34px;
+  }
+
+  .uvc-hero__display {
+    margin-top: 22px;
+    font-size: clamp(40px, 4.4vw, 66px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+  }
+
+  .uvc-hero__h1 {
+    margin-top: 13px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.52;
+    color: #dbe7ef;
+    max-width: 500px;
+  }
+
+  .uvc-hero__lead {
+    margin-top: 11px;
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: #b7c9d5;
+    max-width: 495px;
+  }
+
+  .uvc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .uvc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 47px;
+    padding: 0 19px;
+    font-size: 12px;
+    font-weight: 800;
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .uvc-btn span { font-size: 17px; }
+  .uvc-btn--primary { background: var(--orange); color: #071622; }
+  .uvc-btn--primary:hover { background: #ff852e; }
+  .uvc-btn--secondary { border-color: #4d6777; color: #fff; background: rgba(255, 255, 255, 0.03); }
+  .uvc-btn--secondary:hover { border-color: #fff; }
+  .uvc-btn--full { width: 100%; }
+
+  .uvc-hero__metrics {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 500px;
+  }
+
+  .uvc-hero__metrics strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    color: #ff944a;
+    letter-spacing: -0.04em;
+  }
+
+  .uvc-hero__metrics span {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: #b4c6d2;
+    line-height: 1.45;
+  }
+
+  .uvc-hero__visual {
+    position: relative;
+    display: block;
+    height: 455px;
+    background: #0d2230;
+    border: 1px solid #2b4757;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  .uvc-hero__visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .uvc-hero__visual::after {
+    content: '';
+    position: absolute;
+    inset: 42% 0 0;
+    background: linear-gradient(0deg, rgba(4, 18, 28, 0.92), transparent);
+    pointer-events: none;
+  }
+
+  .uvc-hero__overlay-top,
+  .uvc-hero__overlay-bottom {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+  }
+
+  .uvc-hero__overlay-top {
+    top: 16px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    color: #e6eef3;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  }
+
+  .uvc-hero__overlay-bottom { bottom: 18px; }
+  .uvc-hero__overlay-bottom small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: 0.12em; color: #ff9c58; }
+  .uvc-hero__overlay-bottom strong { display: block; margin-top: 5px; font-size: 20px; line-height: 1.2; }
+  .uvc-hero__overlay-bottom > span { font-size: 23px; color: var(--orange); }
+
+  .uvc-hero__strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .uvc-hero__strip a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd9e2;
+    font-size: 11.5px;
+    font-weight: 700;
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .uvc-hero__strip a:first-child { padding-left: 0; }
+  .uvc-hero__strip a:last-child { border-right: 0; }
+  .uvc-hero__strip a:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+  .uvc-hero__strip span { color: var(--orange); font-size: 10px; font-weight: 800; }
+
+  /* SECTION HEADERS */
+  .uvc-sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 36px;
+    margin-bottom: 32px;
+  }
+
+  .uvc-sec-head h2 {
+    margin-top: 13px;
+    font-size: clamp(30px, 3.2vw, 46px);
+    font-weight: 800;
+    line-height: 1.09;
+    letter-spacing: -0.05em;
+  }
+
+  .uvc-sec-head > p {
+    max-width: 420px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: var(--muted);
+  }
+
+  /* PROOF SECTION */
+  .uvc-proof {
+    padding: 72px 0 76px;
+    background: #fff;
+    border-bottom: 1px solid #d9e2e7;
+    scroll-margin-top: 84px;
+  }
+
+  .uvc-proof__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .proof-card {
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #d4dee3;
+    background: #f8fafb;
+  }
+
+  .proof-card--imlek {
+    background: var(--navy);
+    color: #fff;
+    border-color: #213d4d;
+  }
+
+  .proof-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(125, 148, 163, 0.25);
+  }
+
+  .proof-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--orange);
+  }
+
+  .proof-code {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #7d95a5;
+  }
+
+  .proof-metric-box {
+    margin: 22px 0 18px;
+    padding: 20px 22px;
+    background: rgba(255, 105, 0, 0.11);
+    border-left: 3px solid var(--orange);
+  }
+
+  .proof-big-num {
+    display: block;
+    font-size: clamp(44px, 4.8vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #ff8c3b;
+  }
+
+  .proof-big-label {
+    display: block;
+    margin-top: 7px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .proof-card h3 {
+    margin-top: 16px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.22;
+  }
+
+  .proof-card--imlek h3 { margin-top: 4px; }
+
+  .proof-facility {
+    margin-top: 6px !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #c85208;
+  }
+
+  .proof-card--imlek .proof-facility { color: #ffad73; }
+
+  .proof-desc {
+    margin-top: 10px !important;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .proof-card--imlek .proof-desc { color: #bfd0da; }
+
+  .proof-photo-strip {
+    margin-top: 18px;
+    height: 175px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #0d2433;
+  }
+
+  .proof-photo-strip img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .proof-table-wrap {
+    margin-top: 18px;
+    overflow-x: auto;
+    border: 1px solid #d4dee3;
+    background: #fff;
+  }
+
+  .proof-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    text-align: left;
+  }
+
+  .proof-table th {
+    padding: 11px 12px;
+    background: #081e2c;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .proof-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e3eaee;
+    vertical-align: middle;
+  }
+
+  .proof-table tr:last-child td { border-bottom: 0; }
+  .proof-table td strong { display: block; color: var(--ink); font-size: 13px; }
+  .proof-table td small { display: block; margin-top: 2px; font-size: 10.5px; color: #738896; }
+  .num-before { color: #617684; white-space: nowrap; font-weight: 600; }
+  .num-after { color: #0f2433; white-space: nowrap; font-weight: 800; }
+  .num-delta span {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #fff1e6;
+    border: 1px solid #ffc399;
+    color: #b84800;
+    font-weight: 800;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .proof-legal-note {
+    margin-top: 16px !important;
+    font-size: 11.5px;
+    color: #647a87;
+    line-height: 1.55;
+  }
+
+  .proof-docs {
+    margin-top: auto;
+    padding-top: 16px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .proof-docs--dual {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 10px;
+    margin-top: 0;
+  }
+
+  .proof-doc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid #cad6dc;
+    background: #fff;
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 800;
+    transition: border-color 0.18s, background 0.18s;
+  }
+
+  .proof-doc-link span:last-child { color: var(--orange); font-size: 15px; }
+  .proof-doc-link:hover { border-color: var(--orange); }
+
+  .proof-card--imlek .proof-doc-link {
+    background: #0c2636;
+    border-color: #2c4a5c;
+    color: #fff;
+  }
+
+  .proof-card--imlek .proof-doc-link:hover { border-color: var(--orange); }
+
+  /* 5 SYSTEM CATEGORIES */
+  .uvc-catalog {
+    padding: 72px 0 78px;
+    scroll-margin-top: 84px;
+  }
+
+  .uvc-categories {
+    display: grid;
+    gap: 24px;
+  }
+
+  .uvc-cat {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    background: #fff;
+    border: 1px solid #d5dfe4;
+    scroll-margin-top: 90px;
+  }
+
+  .uvc-cat__media {
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #d5dfe4;
+  }
+
+  .uvc-cat__main-img {
+    position: relative;
+    flex: 1;
+    min-height: 310px;
+    overflow: hidden;
+    background: #0c2130;
+  }
+
+  .uvc-cat__main-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .uvc-cat__badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 5px 10px;
+    background: rgba(6, 24, 36, 0.88);
+    border: 1px solid rgba(255, 105, 0, 0.55);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+  }
+
+  .uvc-cat__thumbs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: #071b28;
+  }
+
+  .uvc-cat__thumbs--1 { grid-template-columns: 1fr; }
+  .uvc-cat__thumbs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .uvc-thumb {
+    border-right: 1px solid rgba(255, 255, 255, 0.11);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .uvc-thumb:last-child { border-right: 0; }
+
+  .uvc-thumb img {
+    display: block;
+    width: 100%;
+    height: 135px;
+    object-fit: contain;
+    background: #0e2535;
+    padding: 6px;
+  }
+
+  .uvc-thumb figcaption {
+    padding: 7px 10px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #c2d2dc;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    line-height: 1.35;
+  }
+
+  .uvc-cat__body {
+    padding: 30px 34px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .uvc-cat__code {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    color: #c85106;
+  }
+
+  .uvc-cat__body h3 {
+    margin-top: 12px;
+    font-size: clamp(21px, 2.1vw, 28px);
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+
+  .uvc-cat__subtitle {
+    margin-top: 8px !important;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #324a59;
+    line-height: 1.5;
+  }
+
+  .uvc-cat__desc {
+    margin-top: 11px !important;
+    font-size: 13px;
+    line-height: 1.72;
+    color: var(--muted);
+  }
+
+  .uvc-cat__highlights {
+    margin-top: 16px !important;
+    padding-left: 17px;
+    display: grid;
+    gap: 7px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #243b4a;
+  }
+
+  .uvc-cat__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 18px 0 20px;
+  }
+
+  .uvc-cat__tags span {
+    padding: 5px 9px;
+    background: #f3f6f8;
+    border: 1px solid #d7e1e6;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #3d5463;
+  }
+
+  .uvc-cat__cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    width: fit-content;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--orange);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .uvc-cat__cta span:last-child { color: var(--orange); font-size: 17px; }
+
+  /* SIZING CTA */
+  .uvc-sizing {
+    padding: 68px 0 72px;
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .uvc-sizing__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: 44px;
+    align-items: center;
+  }
+
+  .uvc-sizing h2 {
+    margin-top: 13px;
+    font-size: clamp(29px, 3.1vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.048em;
+  }
+
+  .uvc-sizing__grid > div > p:not(.uvc-eyebrow) {
+    margin-top: 13px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #b7c9d4;
+    max-width: 560px;
+  }
+
+  .uvc-sizing__params {
+    margin-top: 24px;
+    display: grid;
+    gap: 11px;
+  }
+
+  .uvc-sizing__params > div {
+    padding: 13px 16px;
+    background: #0b2434;
+    border-left: 2px solid var(--orange);
+  }
+
+  .uvc-sizing__params small {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #ff9c58;
+  }
+
+  .uvc-sizing__params strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #e6eff4;
+  }
+
+  .uvc-sizing__box {
+    padding: 30px;
+    background: #0b2535;
+    border: 1px solid #284658;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .uvc-sizing__box > span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    color: #ff9a54;
+  }
+
+  .uvc-sizing__box h3 {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  .uvc-sizing__box p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #b5c7d2;
+  }
+
+  .uvc-sizing__phone,
+  .uvc-sizing__mail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 11px;
+    border-top: 1px solid #244152;
+    color: #d3e0e8;
+    font-size: 12.5px;
+  }
+
+  .uvc-sizing__phone strong,
+  .uvc-sizing__mail span {
+    color: var(--orange);
+  }
+
+  @media (max-width: 1020px) {
+    .uvc-hero__grid,
+    .uvc-proof__grid,
+    .uvc-cat,
+    .uvc-sizing__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .uvc-hero__visual { height: 360px; }
+    .uvc-hero__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .uvc-cat__media { border-right: 0; border-bottom: 1px solid #d5dfe4; }
+  }
+
+  @media (max-width: 660px) {
+    .uvc-wrap { width: calc(100% - 32px); }
+    .uvc-hero__strip,
+    .uvc-hero__metrics,
+    .proof-docs--dual,
+    .uvc-cat__thumbs {
+      grid-template-columns: 1fr;
+    }
+    .uvc-hero__strip a { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-left: 0; }
+    .uvc-sec-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .uvc-proof, .uvc-catalog, .uvc-sizing { padding: 50px 0 54px; }
+    .proof-card, .uvc-cat__body, .uvc-sizing__box { padding: 22px 19px; }
+    .uvc-thumb { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  }
+</style>

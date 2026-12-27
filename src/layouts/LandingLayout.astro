@@ -1,0 +1,316 @@
+---
+import FloatingMessenger from '../components/FloatingMessenger.astro';
+import UtmTracker from '../components/UtmTracker.astro';
+import '../styles/global.css';
+import manropeLatinWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import manropeLatinExtWoff2 from '@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2?url';
+import { SITE, CONTACT } from '../data/siteData';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  preloadImage?: string;
+  ctaLabel?: string;
+  ctaTarget?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage = '/images/3d-i-masine/punilica-linija.webp',
+  preloadImage,
+  ctaLabel = 'Pošaljite skicu / upit',
+  ctaTarget = '#upit-forma',
+} = Astro.props;
+
+const pageTitle = `${title} · ${SITE.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href;
+const socialImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
+const currentYear = new Date().getFullYear();
+---
+
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth bg-[#f2f5f7]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="preload" as="font" type="font/woff2" href={manropeLatinWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={manropeLatinExtWoff2} crossorigin />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    )}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#061824" />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="noindex, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="sr_RS" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+  </head>
+  <body class="lp-shell">
+    <header class="lp-header">
+      <div class="lp-header__inner">
+        <a class="lp-brand" href="/" aria-label="Modularni Sistemi — početna">
+          <img src="/images/brand/logo.svg" alt="Modularni Sistemi" width="154" height="46" />
+        </a>
+        <span class="lp-region">SRBIJA · HRVATSKA · BiH · CRNA GORA · SLOVENIJA</span>
+        <div class="lp-header__actions">
+          <a class="lp-phone" href={`tel:${CONTACT.phoneFormatted}`}>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16.4v3a2 2 0 0 1-2.2 2 18.8 18.8 0 0 1-8.2-2.9 18.3 18.3 0 0 1-5.7-5.7A18.8 18.8 0 0 1 2 4.5 2 2 0 0 1 4 2.3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L7.2 10a15 15 0 0 0 6.8 6.8l1.2-1.7a2 2 0 0 1 1.8-.6l3 .5a2 2 0 0 1 1.7 2Z" />
+            </svg>
+            <span>{CONTACT.phone}</span>
+          </a>
+          <a class="lp-cta" href={ctaTarget}>
+            <span>{ctaLabel}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="lp-main">
+      <slot />
+    </main>
+
+    <footer class="lp-footer">
+      <div class="lp-footer__inner">
+        <div class="lp-footer__top">
+          <a href="/" class="lp-footer__logo" aria-label="Modularni Sistemi">
+            <img src="/images/brand/logo.svg" alt="Modularni Sistemi" width="142" height="42" loading="lazy" />
+          </a>
+          <div class="lp-footer__contacts">
+            <a href={`mailto:${CONTACT.generalEmail}`}>{CONTACT.generalEmail}</a>
+            <a href={`tel:${CONTACT.phoneFormatted}`}>{CONTACT.phone}</a>
+          </div>
+        </div>
+        <div class="lp-footer__bottom">
+          <p>© {currentYear} Modularni Sistemi. Sva prava zadržana.</p>
+          <nav aria-label="Pravne informacije">
+            <a href="/">Glavni sajt</a>
+            <a href="/privatnost/">Politika privatnosti</a>
+            <a href="/uslovi-koriscenja/">Uslovi korišćenja</a>
+            <a href="/impressum/">Impressum</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <FloatingMessenger />
+    <UtmTracker />
+  </body>
+</html>
+
+<style>
+  .lp-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f2f5f7;
+    color: #0e2332;
+    font-family: Manrope, Montserrat, system-ui, sans-serif;
+  }
+
+  .lp-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(6, 20, 31, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+  }
+
+  .lp-header__inner {
+    width: min(1260px, calc(100% - 40px));
+    height: 72px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .lp-brand img {
+    display: block;
+    height: 36px;
+    width: auto;
+  }
+
+  .lp-region {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    color: #8ba3b3;
+    white-space: nowrap;
+  }
+
+  .lp-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .lp-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #e3ecf2;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .lp-phone svg {
+    color: #ff6900;
+  }
+
+  .lp-phone:hover {
+    color: #ff8c3a;
+  }
+
+  .lp-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 0 15px;
+    background: #ff6900;
+    color: #071724;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.18s;
+  }
+
+  .lp-cta:hover {
+    background: #ff842c;
+  }
+
+  .lp-main {
+    flex: 1;
+  }
+
+  .lp-footer {
+    background: #05111b;
+    color: #93a7b5;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 28px 0 24px;
+  }
+
+  .lp-footer__inner {
+    width: min(1260px, calc(100% - 40px));
+    margin-inline: auto;
+  }
+
+  .lp-footer__top,
+  .lp-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .lp-footer__logo img {
+    display: block;
+    height: 33px;
+    width: auto;
+  }
+
+  .lp-footer__contacts {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .lp-footer__contacts a {
+    color: #dbe6ee;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .lp-footer__bottom {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 11px;
+  }
+
+  .lp-footer__bottom p {
+    margin: 0;
+  }
+
+  .lp-footer__bottom nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .lp-footer__bottom nav a {
+    color: #93a7b5;
+    text-decoration: none;
+  }
+
+  .lp-footer__bottom nav a:hover,
+  .lp-footer__contacts a:hover {
+    color: #ff6900;
+  }
+
+  @media (max-width: 980px) {
+    .lp-region {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .lp-header__inner {
+      width: calc(100% - 28px);
+      height: 64px;
+    }
+
+    .lp-brand img {
+      height: 31px;
+    }
+
+    .lp-phone span {
+      display: none;
+    }
+
+    .lp-phone {
+      width: 36px;
+      height: 36px;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .lp-cta {
+      padding: 0 12px;
+      font-size: 10px;
+    }
+  }
+</style>

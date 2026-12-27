@@ -1,0 +1,57 @@
+---
+// Automatsko hvatanje i čuvanje UTM parametara i ulaznog URL-a za sve forme na sajtu.
+---
+
+<script>
+  function syncUtmFields() {
+    const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const;
+    const STORAGE_PREFIX = 'ms_lead_';
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+
+      UTM_KEYS.forEach((key) => {
+        const val = params.get(key);
+        if (val && val.trim()) {
+          sessionStorage.setItem(`${STORAGE_PREFIX}${key}`, val.trim());
+        }
+      });
+
+      if (!sessionStorage.getItem(`${STORAGE_PREFIX}landing_url`)) {
+        sessionStorage.setItem(`${STORAGE_PREFIX}landing_url`, window.location.href);
+      } else if (UTM_KEYS.some((k) => params.has(k))) {
+        sessionStorage.setItem(`${STORAGE_PREFIX}landing_url`, window.location.href);
+      }
+    } catch {
+      // U slučaju ograničenog sessionStorage-a fallback ide direktno iz URL-a.
+    }
+
+    const fallbackParams = new URLSearchParams(window.location.search);
+    const getStored = (key: string, fallback = '') => {
+      try {
+        return sessionStorage.getItem(`${STORAGE_PREFIX}${key}`) || fallbackParams.get(key) || fallback;
+      } catch {
+        return fallbackParams.get(key) || fallback;
+      }
+    };
+
+    const values: Record<string, string> = {
+      utm_source: getStored('utm_source', ''),
+      utm_medium: getStored('utm_medium', ''),
+      utm_campaign: getStored('utm_campaign', ''),
+      utm_content: getStored('utm_content', ''),
+      landing_url: getStored('landing_url', window.location.href),
+    };
+
+    Object.entries(values).forEach(([fieldName, fieldValue]) => {
+      document
+        .querySelectorAll<HTMLInputElement>(`form input[name="${fieldName}"]`)
+        .forEach((input) => {
+          input.value = fieldValue;
+        });
+    });
+  }
+
+  syncUtmFields();
+  document.addEventListener('astro:page-load', syncUtmFields);
+</script>

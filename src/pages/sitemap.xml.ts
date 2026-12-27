@@ -16,8 +16,13 @@ const routeSourceFiles: Record<string, string[]> = {
     'src/pages/modularne-celicne-podkonstrukcije/index.astro',
   ],
   '/fire-pit-grill/': ['src/pages/fire-pit-grill/index.astro'],
+  '/uv-c-sistemi/': [
+    'src/pages/uv-c-sistemi/index.astro',
+    'src/data/uvcSystems.ts',
+  ],
   '/projektovanje-i-3d-modelovanje/': [
     'src/pages/projektovanje-i-3d-modelovanje.astro',
+    'src/data/caseStudies3d.ts',
   ],
   '/tehnicka-priprema-nabavke/': ['src/pages/tehnicka-priprema-nabavke.astro'],
   '/galerija/': ['src/pages/galerija.astro'],

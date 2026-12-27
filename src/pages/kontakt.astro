@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 import { CONTACT } from '../data/siteData';
 
-const phoneDisplay = CONTACT.phone || '+381 (0) 66 241 386';
+const phoneDisplay = CONTACT.phone || '+381 66 241 386';
 
 const phoneHref = '+38166241386';
 
@@ -14,13 +14,15 @@ const projectEmail = CONTACT.generalEmail || 'kontakt@modularnisistemi.com';
 
 const areas = [
 
-  { n: '01', title: 'Inox odvodnjavanje', detail: 'Geometrija, detalji i izrada na zahtev' },
+  { n: '01', title: 'Projektovanje i 3D modelovanje', detail: '3D CAD modeli (STEP/DXF/DWG), mašine i priprema alata u Kini' },
 
-  { n: '02', title: 'Modularne čelične podkonstrukcije', detail: 'Podesti, platforme i tehnički prostori' },
+  { n: '02', title: 'UV-C sistemi za dezinfekciju', detail: 'Tuneli za trake, moduli za punilice, protočni i HVAC uređaji' },
 
-  { n: '03', title: 'Fire Pit Grill', detail: 'Proizvod, konstrukcija i izvedba' },
+  { n: '03', title: 'Inox odvodnjavanje', detail: 'Pet geometrija, AISI 304/316 lim 2 mm po meri prostora' },
 
-  { n: '04', title: 'Projektovanje i 3D modelovanje', detail: 'Modelovanje, mehanizmi i namenski sistemi' },
+  { n: '04', title: 'Modularne čelične podkonstrukcije', detail: 'Podesti, platforme i tehnički prostori' },
+
+  { n: '05', title: 'Fire Pit Grill', detail: 'Čelično ložište i roštilj prema specifikaciji' },
 
 ];
 
@@ -102,6 +104,11 @@ const breadcrumbs = [
             <form id="contact-form" name="kontakt" method="POST" action="/hvala/" data-netlify="true" netlify-honeypot="bot-field">
 
               <input type="hidden" name="form-name" value="kontakt" />
+              <input type="hidden" name="utm_source" value="" />
+              <input type="hidden" name="utm_medium" value="" />
+              <input type="hidden" name="utm_campaign" value="" />
+              <input type="hidden" name="utm_content" value="" />
+              <input type="hidden" name="landing_url" value="" />
 
               <p class="honeypot"><label>Ostavite prazno <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
@@ -109,7 +116,7 @@ const breadcrumbs = [
 
               <div class="form-row"><label>Email adresa *<input type="email" name="email" autocomplete="email" required placeholder="ime@kompanija.rs" /></label><label>Telefon<input type="tel" name="phone" autocomplete="tel" placeholder="+381 ..." /></label></div>
 
-              <label>Oblast interesovanja *<select name="system" required><option value="" selected disabled>Izaberite oblast</option><option value="inox">Inox sistemi odvodnjavanja</option><option value="podkonstrukcije">Modularne čelične podkonstrukcije</option><option value="fire-pit">Fire Pit Grill</option><option value="projektovanje">Projektovanje i 3D modelovanje</option><option value="drugo">Drugo / namensko rešenje</option></select></label>
+              <label>Oblast interesovanja *<select name="system" required><option value="" selected disabled>Izaberite oblast</option><option value="projektovanje">Projektovanje i 3D modelovanje</option><option value="nabavka">Tehnička priprema nabavke / alati u Kini</option><option value="uv-c">UV-C sistemi za dezinfekciju</option><option value="inox">Inox sistemi odvodnjavanja</option><option value="podkonstrukcije">Modularne čelične podkonstrukcije</option><option value="fire-pit">Fire Pit Grill</option><option value="drugo">Drugo / namensko rešenje</option></select></label>
 
               <label>Opis zadatka *<textarea name="message" rows="5" required placeholder="Ukratko opišite primenu, željenu konstrukciju, geometriju ili problem koji rešavate..."></textarea></label>
 
@@ -117,7 +124,7 @@ const breadcrumbs = [
 
               <div class="submit-row"><span>Možete nam pisati i direktno putem emaila.</span><button type="submit" id="contact-submit">Pošaljite poruku <b>↗</b></button></div>
 
-              <p id="contact-error" class="form-error" role="alert" hidden>Slanje nije uspelo. Pokušajte ponovo ili nam pišite direktno na <a href={`mailto:${projectEmail}`}>{projectEmail}</a>.</p>
+              <p id="contact-error" class="form-error" role="alert" aria-live="polite" hidden></p>
 
             </form>
 
@@ -199,7 +206,11 @@ const breadcrumbs = [
 
         } catch {
 
-          if (contactError) { contactError.hidden = false; contactError.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+          if (contactError) {
+            contactError.textContent = 'Slanje nije uspelo. Pokušajte ponovo ili nam pišite direktno na kontakt@modularnisistemi.com.';
+            contactError.hidden = false;
+            contactError.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          }
 
         } finally {
 

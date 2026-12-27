@@ -52,10 +52,15 @@ const breadcrumbs = [
             <p class="form-intro">Polja označena zvezdicom su obavezna.</p>
             <form id="project-form" name="upit" method="POST" action="/hvala/" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
               <input type="hidden" name="form-name" value="upit" />
+              <input type="hidden" name="utm_source" value="" />
+              <input type="hidden" name="utm_medium" value="" />
+              <input type="hidden" name="utm_campaign" value="" />
+              <input type="hidden" name="utm_content" value="" />
+              <input type="hidden" name="landing_url" value="" />
               <p class="hidden-trap" aria-hidden="true"><label>Ostavite prazno <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
               <div class="two"><label>Ime i prezime *<input name="name" type="text" autocomplete="name" required placeholder="Ime i prezime" /></label><label>Kompanija / organizacija<input name="company" type="text" autocomplete="organization" placeholder="Opciono" /></label></div>
               <div class="two"><label>Email adresa *<input name="email" type="email" autocomplete="email" required placeholder="ime@kompanija.rs" /></label><label>Telefon<input name="phone" type="tel" autocomplete="tel" placeholder="+381 ..." /></label></div>
-              <label>Oblast interesovanja *<select name="system" required><option value="" disabled selected>Izaberite oblast</option><option value="inox">Inox sistemi odvodnjavanja</option><option value="konstrukcije">Modularne čelične podkonstrukcije</option><option value="fire-pit">Fire Pit Grill</option><option value="projektovanje">Projektovanje i 3D modelovanje</option><option value="nabavka">Tehnička priprema nabavke</option><option value="drugo">Drugi zadatak / kombinovano rešenje</option></select></label>
+              <label>Oblast interesovanja *<select name="system" required><option value="" disabled selected>Izaberite oblast</option><option value="projektovanje">Projektovanje i 3D modelovanje</option><option value="nabavka">Tehnička priprema nabavke / alati u Kini</option><option value="uv-c">UV-C sistemi za dezinfekciju</option><option value="inox">Inox sistemi odvodnjavanja</option><option value="konstrukcije">Modularne čelične podkonstrukcije</option><option value="fire-pit">Fire Pit Grill</option><option value="drugo">Drugi zadatak / kombinovano rešenje</option></select></label>
               <label>Opis zadatka *<textarea name="message" rows="5" required placeholder="Opišite namenu, prostor, željenu konstrukciju, okvirne mere ili problem koji želite da rešite..."></textarea></label>
               <label class="upload-label" for="project-file">Crtež, skica ili fotografija (opciono)</label>
               <div class="upload-box"><input id="project-file" name="project-file" type="file" accept=".pdf,.dwg,.dxf,.zip,.rar,.png,.jpg,.jpeg,.webp" aria-describedby="upload-help" /><span aria-hidden="true">↥</span><strong id="file-name">Izaberite datoteku</strong><small id="upload-help">PDF, DWG, DXF, ZIP, RAR, JPG, PNG, WEBP · do 8 MB</small></div>
@@ -74,7 +79,10 @@ const breadcrumbs = [
   </style>
   <script>
     const area = document.querySelector<HTMLSelectElement>('select[name="system"]');
-    if (area && new URLSearchParams(window.location.search).get('oblast') === 'nabavka') area.value = 'nabavka';
+    const requestedArea = new URLSearchParams(window.location.search).get('oblast');
+    if (area && requestedArea && Array.from(area.options).some((opt) => opt.value === requestedArea)) {
+      area.value = requestedArea;
+    }
     const MAX_FILE_BYTES = 8 * 1024 * 1024;
     const form = document.querySelector<HTMLFormElement>('#project-form');
     const fileInput = document.querySelector<HTMLInputElement>('#project-file');

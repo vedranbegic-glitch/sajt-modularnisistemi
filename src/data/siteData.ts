@@ -23,16 +23,16 @@ export interface SeoTopicGroup {
 
 export const SITE = {
   name: 'MODULARNI SISTEMI',
-  tagline: 'JEDAN SISTEM. BEZBROJ MOGUĆNOSTI.',
+  tagline: 'OD 3D MODELA DO GOTOVOG SISTEMA.',
   url: 'https://modularnisistemi.com',
   domain: 'modularnisistemi.com',
-  description: 'Inox sistemi odvodnjavanja po meri, modularne čelične podkonstrukcije i Fire Pit Grill. Projektovanje i 3D modelovanje za Srbiju i region (BiH, CG, HR).',
-  philosophy: 'Ne prodajemo samo proizvod. Projektujemo rešenje prema prostoru.',
-  heroEyebrow: 'MODULARNI SISTEMI · OBLIK. FUNKCIJA. KONSTRUKCIJA.',
-  heroH1: 'Jedan sistem. Bezbroj mogućnosti.',
-  heroSubtitle: 'Inox sistemi odvodnjavanja, modularne čelične podkonstrukcije i Fire Pit Grill. Projektovanje i 3D modelovanje prema konkretnom zadatku.',
-  primaryCtaText: 'POGLEDAJTE PROIZVODE',
-  secondaryCtaText: 'POŠALJITE UPIT',
+  description: 'Projektovanje, 3D modelovanje i razvoj industrijskih rešenja, UV-C sistemi za dezinfekciju, inox kanalice po meri i čelične podkonstrukcije za Srbiju i region (HR, BiH, CG, SI).',
+  philosophy: 'Ne prodajemo samo proizvod. Projektujemo rešenje prema zadatku i prostoru.',
+  heroEyebrow: 'MODULARNI SISTEMI · INŽENJERING, 3D CAD I INDUSTRIJSKI SISTEMI',
+  heroH1: 'Projektovanje, 3D modelovanje i razvoj industrijskih rešenja — od ideje i CAD modela do mašine, alata ili gotovog sistema.',
+  heroSubtitle: 'Mašinsko projektovanje i 3D CAD dokumentacija (STEP/DXF/DWG), industrijski UV-C sistemi za dezinfekciju, inox odvodnjavanje po meri i modularne čelične konstrukcije.',
+  primaryCtaText: 'POŠALJITE SKICU ILI ZADATAK',
+  secondaryCtaText: 'POGLEDAJTE REALIZOVANE PROJEKTE',
 };
 
 export const CONTACT: ContactInfo = {
@@ -50,17 +50,20 @@ export const SOCIAL_LINKS = [
 
 export const AREA_SERVED = [
   { '@type': 'Country', name: 'Srbija', identifier: 'RS' },
-  { '@type': 'Country', name: 'Bosna i Hercegovina', identifier: 'BA' },
-  { '@type': 'Country', name: 'Crna Gora', identifier: 'ME' },
   { '@type': 'Country', name: 'Hrvatska', identifier: 'HR' },
+  { '@type': 'Country', name: 'Crna Gora', identifier: 'ME' },
+  { '@type': 'Country', name: 'Bosna i Hercegovina', identifier: 'BA' },
+  { '@type': 'Country', name: 'Slovenija', identifier: 'SI' },
 ];
 
 export const NAVIGATION: NavItem[] = [
+  { label: 'Projektovanje i 3D modelovanje', href: '/projektovanje-i-3d-modelovanje/' },
+  { label: 'Tehnička priprema nabavke', href: '/tehnicka-priprema-nabavke/' },
   { label: 'Proizvodi', href: '/proizvodi/' },
+  { label: 'UV-C sistemi', href: '/uv-c-sistemi/' },
   { label: 'Inox odvodnjavanje', href: '/inox-sistemi-odvodnjavanja/' },
   { label: 'Modularne čelične podkonstrukcije', href: '/modularne-celicne-podkonstrukcije/' },
   { label: 'Fire Pit Grill', href: '/fire-pit-grill/' },
-  { label: 'Projektovanje i 3D modelovanje', href: '/projektovanje-i-3d-modelovanje/' },
   { label: 'Galerija', href: '/galerija/' },
   { label: 'O nama', href: '/o-nama/' },
   { label: 'Partneri', href: '/partneri/' },

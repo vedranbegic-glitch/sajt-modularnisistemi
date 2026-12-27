@@ -1,0 +1,238 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import LpLeadForm from '../../components/LpLeadForm.astro';
+import { CASE_STUDIES_3D, INDUSTRIAL_GALLERY } from '../../data/caseStudies3d';
+---
+
+<LandingLayout
+  title="Mašinsko projektovanje, 3D CAD modelovanje i razvoj mašina"
+  description="B2B mašinsko projektovanje, 3D CAD modeli (STEP/DXF/DWG), razvoj namenskih mašina i tehnička priprema alata u Kini. Pošaljite skicu ili tehnički zadatak."
+  ogImage="/images/3d-i-masine/punilica-linija.webp"
+  preloadImage="/images/3d-i-masine/spona-1mm-3d-model.webp"
+  ctaLabel="Pošaljite skicu ili zadatak"
+>
+  <section class="lp-hero">
+    <div class="lp-wrap lp-hero__grid">
+      <div class="lp-hero__copy">
+        <p class="lp-kicker"><span></span> B2B INŽENJERING · SRBIJA I REGION</p>
+        <h1>
+          Od skice i 3D CAD modela do <em>funkcionalne mašine ili alata u Kini.</em>
+        </h1>
+        <p class="lp-lead">
+          Projektujemo namenske mašine, industrijske sklopove i proizvode za serijsku izradu. Dobijate kompletne STEP, DXF i DWG fajlove, radioničke crteže ili gotovu opremu — bez improvizacije u proizvodnji.
+        </p>
+
+        <ul class="lp-checks">
+          <li><strong>STEP / DXF / DWG dokumentacija</strong> spremna za CNC obradu, laser i savijanje</li>
+          <li><strong>Razvoj namenskih mašina i linija</strong> (prehrambena, procesna i ambalažna industrija)</li>
+          <li><strong>Priprema alata za brizganje u Kini</strong> — 3D model kod nas, tačan prvi otpresak iz fabrike</li>
+          <li><strong>Počinjemo od onoga što imate:</strong> ručna skica, uzorak, fotografija ili opis problema</li>
+        </ul>
+
+        <div class="lp-trust-bar">
+          <div><strong>3D → POGON</strong><span>Proverena kinematika pre izrade</span></div>
+          <div><strong>NDA</strong><span>Poverljivost nacrta i ideja</span></div>
+          <div><strong>RS · HR · BA · ME · SI</strong><span>Saradnja širom regiona</span></div>
+        </div>
+      </div>
+
+      <LpLeadForm
+        formName="lp-projektovanje-3d"
+        systemValue="projektovanje"
+        heading="Pošaljite skicu, uzorak ili opis zadatka"
+        subheading="Priložite fotografiju, PDF/DWG crtež ili opišite šta mašina, sklop ili alat treba da radi."
+        messagePlaceholder="Ukratko opišite namenu proizvoda/mašine, okvirne gabarite, materijal ili da li vam treba 3D dokumentacija, izrada alata u Kini ili gotova mašina..."
+        submitLabel="Zatražite inženjersku procenu"
+      />
+    </div>
+  </section>
+
+  <!-- REALNI VIDEO DOKAZI -->
+  <section class="lp-cases">
+    <div class="lp-wrap">
+      <header class="lp-sec-head">
+        <div>
+          <p class="lp-kicker"><span></span> REALIZOVANI PROJEKTI · 3D MODEL NASPRAM STVARNOG RADA</p>
+          <h2>Inženjering potvrđen <em>u proizvodnji.</em></h2>
+        </div>
+        <p>Tri primera iz prakse gde su naši 3D CAD modeli direktno pretvoreni u mašine i serijske alate.</p>
+      </header>
+
+      <div class="lp-case-grid">
+        {CASE_STUDIES_3D.map((study) => (
+          <article class="lp-case">
+            <div class="lp-case__media">
+              <div class="lp-case__pane">
+                {study.leftMedia.type === 'video' ? (
+                  <video muted loop playsinline autoplay preload="metadata" poster={study.leftMedia.poster} aria-label={study.leftMedia.alt}>
+                    <source src={study.leftMedia.webm} type="video/webm" />
+                    <source src={study.leftMedia.mp4} type="video/mp4" />
+                  </video>
+                ) : (
+                  <img src={study.leftMedia.src} alt={study.leftMedia.alt} loading="lazy" decoding="async" />
+                )}
+                <span>{study.leftMedia.label}</span>
+              </div>
+              <div class="lp-case__pane">
+                {study.rightMedia.type === 'video' ? (
+                  <video muted loop playsinline autoplay preload="metadata" poster={study.rightMedia.poster} aria-label={study.rightMedia.alt}>
+                    <source src={study.rightMedia.webm} type="video/webm" />
+                    <source src={study.rightMedia.mp4} type="video/mp4" />
+                  </video>
+                ) : (
+                  <img src={study.rightMedia.src} alt={study.rightMedia.alt} loading="lazy" decoding="async" />
+                )}
+                <span>{study.rightMedia.label}</span>
+              </div>
+            </div>
+            <div class="lp-case__body">
+              <small>{study.id} · {study.kicker}</small>
+              <h3>{study.title}</h3>
+              <p>{study.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="lp-equip-strip">
+        {INDUSTRIAL_GALLERY.slice(0, 4).map((item) => (
+          <figure>
+            <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+            <figcaption><strong>{item.title}</strong><span>{item.category}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DONJI CTA -->
+  <section class="lp-bottom-cta">
+    <div class="lp-wrap lp-bottom-cta__inner">
+      <div>
+        <p class="lp-kicker"><span></span> SPREMNI ZA RAZRADU?</p>
+        <h2>Ne rizikujte skupe prepravke u radionici ili alatnici.</h2>
+        <p>Definisaćemo tačan obim CAD razrade, potrebne fajlove i rok isporuke pre početka rada.</p>
+      </div>
+      <a class="lp-big-btn" href="#upit-forma">
+        <span>Pošaljite skicu ili zadatak</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </section>
+</LandingLayout>
+
+<style>
+  .lp-wrap { width: min(1240px, calc(100% - 40px)); margin-inline: auto; }
+  .lp-kicker { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: #ff8f45; text-transform: uppercase; }
+  .lp-kicker span { width: 20px; height: 2px; background: #ff6900; flex: none; }
+  em { font-style: normal; color: #ff6900; }
+
+  .lp-hero {
+    background: radial-gradient(ellipse at 70% 22%, #113244 0%, #061824 55%, #04111a 100%);
+    color: #fff;
+    padding: 46px 0 56px;
+  }
+
+  .lp-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .lp-hero h1 {
+    margin: 18px 0 16px;
+    font-size: clamp(32px, 3.8vw, 52px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.048em;
+  }
+
+  .lp-lead {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.72;
+    color: #bdd0dc;
+    max-width: 560px;
+  }
+
+  .lp-checks {
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 11px;
+  }
+
+  .lp-checks li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #dce7ee;
+  }
+
+  .lp-checks li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #ff6900;
+    font-weight: 800;
+  }
+
+  .lp-trust-bar {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .lp-trust-bar strong { display: block; font-size: 14px; color: #ff944d; font-weight: 800; }
+  .lp-trust-bar span { display: block; margin-top: 3px; font-size: 11px; color: #9fb5c3; line-height: 1.4; }
+
+  .lp-cases { padding: 66px 0 72px; background: #f2f5f7; }
+  .lp-cases .lp-kicker { color: #c75106; }
+  .lp-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 30px; }
+  .lp-sec-head h2 { margin: 11px 0 0; font-size: clamp(28px, 3vw, 42px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.1; }
+  .lp-sec-head > p { margin: 0; max-width: 390px; font-size: 13.5px; line-height: 1.65; color: #5b7180; }
+
+  .lp-case-grid { display: grid; gap: 20px; }
+  .lp-case { background: #fff; border: 1px solid #d4dfe5; display: grid; grid-template-columns: 1.15fr 0.85fr; }
+  .lp-case__media { display: grid; grid-template-columns: 1fr 1fr; background: #061824; }
+  .lp-case__pane { position: relative; height: 275px; border-right: 1px solid rgba(255,255,255,0.1); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .lp-case__pane img, .lp-case__pane video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .lp-case__pane span { position: absolute; left: 10px; top: 10px; padding: 4px 8px; background: rgba(6,24,36,0.88); border: 1px solid rgba(255,105,0,0.55); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.09em; }
+  .lp-case__body { padding: 24px 26px; display: flex; flex-direction: column; justify-content: center; }
+  .lp-case__body small { font-size: 10px; font-weight: 800; letter-spacing: 0.11em; color: #c75106; }
+  .lp-case__body h3 { margin: 10px 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; }
+  .lp-case__body p { margin: 0; font-size: 13px; line-height: 1.68; color: #566d7c; }
+
+  .lp-equip-strip { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .lp-equip-strip figure { margin: 0; background: #061824; color: #fff; border: 1px solid #233f50; }
+  .lp-equip-strip img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .lp-equip-strip figcaption { padding: 11px 13px; }
+  .lp-equip-strip strong { display: block; font-size: 13px; line-height: 1.3; }
+  .lp-equip-strip span { display: block; margin-top: 3px; font-size: 9.5px; color: #ff9a56; font-weight: 800; letter-spacing: 0.1em; }
+
+  .lp-bottom-cta { background: #061824; color: #fff; padding: 52px 0; }
+  .lp-bottom-cta__inner { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+  .lp-bottom-cta h2 { margin: 11px 0 8px; font-size: clamp(24px, 2.7vw, 36px); font-weight: 800; letter-spacing: -0.04em; }
+  .lp-bottom-cta p:not(.lp-kicker) { margin: 0; font-size: 13.5px; color: #b5c7d3; }
+  .lp-big-btn { display: inline-flex; align-items: center; gap: 18px; min-height: 50px; padding: 0 22px; background: #ff6900; color: #061824; font-size: 12.5px; font-weight: 800; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+
+  @media (max-width: 980px) {
+    .lp-hero__grid, .lp-case { grid-template-columns: 1fr; }
+    .lp-equip-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lp-bottom-cta__inner, .lp-sec-head { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 600px) {
+    .lp-wrap { width: calc(100% - 28px); }
+    .lp-hero { padding: 30px 0 40px; }
+    .lp-trust-bar, .lp-case__media, .lp-equip-strip { grid-template-columns: 1fr; }
+    .lp-case__pane { height: 230px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+</style>

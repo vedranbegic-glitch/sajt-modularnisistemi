@@ -1,0 +1,266 @@
+---
+import { CONTACT } from '../data/siteData';
+
+const rawDigits = (CONTACT.phoneFormatted || '+38166241386').replace(/[^\d]/g, '');
+const e164 = `+${rawDigits}`;
+const defaultWaHref = `https://wa.me/${rawDigits}?text=${encodeURIComponent('Zdravo, javljam se sa sajta modularnisistemi.com povodom tehničkog upita.')}`;
+const defaultViberHref = `viber://chat?number=${encodeURIComponent(e164)}`;
+---
+
+<aside class="ms-floating-chat" data-floating-chat aria-label="Brzi kontakt putem WhatsApp i Viber aplikacije">
+  <div class="ms-chat-panel" id="ms-chat-panel" hidden>
+    <div class="ms-chat-head">
+      <span>DIREKTAN INŽENJERSKI KONTAKT</span>
+      <button type="button" class="ms-chat-close" data-chat-close aria-label="Zatvori brzi kontakt">×</button>
+    </div>
+    <p class="ms-chat-phone">{CONTACT.phone}</p>
+    <div class="ms-chat-links">
+      <a
+        href={defaultWaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ms-chat-btn ms-chat-btn--wa"
+        data-wa-link
+        data-wa-digits={rawDigits}
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.76 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.97-.32-1.66-.62-2.92-1.26-4.83-4.21-4.98-4.41-.14-.19-1.19-1.58-1.19-3.02 0-1.44.75-2.15 1.02-2.44.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.15.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.71-.17 1.39Z" />
+        </svg>
+        <span>WhatsApp poruka</span>
+      </a>
+      <a
+        href={defaultViberHref}
+        class="ms-chat-btn ms-chat-btn--viber"
+        data-viber-link
+        data-viber-num={e164}
+      >
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+          <path d="M11.4 2.1C6.5 2.3 2.8 5.8 2.5 10.6c-.2 3.1.9 5.8 3.2 7.5v3.4c0 .4.5.6.8.3l2.6-2.4c.9.2 1.8.3 2.8.2 5-.2 8.9-3.9 9.2-8.8.3-5.2-3.9-9-9.7-8.7Zm4.9 12.6c-.4 1-1.3 1.6-2.3 1.7-.6 0-1.4-.3-2.5-.8-2.3-1.1-4.1-2.9-5.1-5.2-.4-1-.6-1.8-.5-2.4.1-.9.7-1.7 1.7-2.1.3-.1.6 0 .8.2l1.2 1.6c.2.3.2.6 0 .9l-.5.6c-.2.2-.2.5-.1.7.5 1.1 1.4 2 2.5 2.5.2.1.5.1.7-.1l.6-.5c.3-.2.6-.2.9 0l1.6 1.2c.2.2.3.5.2.8-.1.3-.2.6-.2.9Zm-3.8-8.8c2.2.1 3.9 1.8 4 4 0 .3-.2.5-.5.5s-.5-.2-.5-.5c-.1-1.7-1.4-3-3.1-3.1-.3 0-.5-.2-.5-.5s.3-.4.6-.4Zm.4 1.8c1.2.1 2.2 1 2.3 2.3 0 .3-.2.5-.5.5s-.5-.2-.5-.5c-.1-.7-.6-1.3-1.3-1.3-.3 0-.5-.2-.5-.5s.2-.5.5-.5Z" />
+        </svg>
+        <span>Viber poruka</span>
+      </a>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="ms-chat-trigger"
+    data-chat-toggle
+    aria-expanded="false"
+    aria-controls="ms-chat-panel"
+    aria-label="Otvorite brzi WhatsApp ili Viber kontakt"
+  >
+    <svg class="ms-chat-trigger__icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.76 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.97-.32-1.66-.62-2.92-1.26-4.83-4.21-4.98-4.41-.14-.19-1.19-1.58-1.19-3.02 0-1.44.75-2.15 1.02-2.44.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.15.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.71-.17 1.39Z" />
+    </svg>
+    <span class="ms-chat-trigger__text">WhatsApp / Viber</span>
+  </button>
+</aside>
+
+<style>
+  .ms-floating-chat {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+    font-family: Manrope, system-ui, -apple-system, sans-serif;
+  }
+
+  .ms-chat-panel {
+    width: 248px;
+    padding: 13px 14px 14px;
+    background: #061824;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  }
+
+  .ms-chat-panel[hidden] {
+    display: none !important;
+  }
+
+  .ms-chat-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  }
+
+  .ms-chat-head span {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #ff8c3a;
+  }
+
+  .ms-chat-close {
+    border: 0;
+    background: transparent;
+    color: #b7c7d2;
+    font-size: 18px;
+    line-height: 1;
+    padding: 2px 4px;
+    cursor: pointer;
+  }
+
+  .ms-chat-close:hover {
+    color: #fff;
+  }
+
+  .ms-chat-phone {
+    margin: 9px 0 11px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #dbe6ed;
+    letter-spacing: 0.02em;
+  }
+
+  .ms-chat-links {
+    display: grid;
+    gap: 7px;
+  }
+
+  .ms-chat-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .ms-chat-btn--wa {
+    background: #143628;
+    border-color: rgba(37, 211, 102, 0.45);
+  }
+
+  .ms-chat-btn--wa:hover {
+    background: #1b4a36;
+    border-color: #25d366;
+  }
+
+  .ms-chat-btn--wa svg {
+    color: #25d366;
+    flex: none;
+  }
+
+  .ms-chat-btn--viber {
+    background: #231b3a;
+    border-color: rgba(138, 104, 214, 0.48);
+  }
+
+  .ms-chat-btn--viber:hover {
+    background: #2f244f;
+    border-color: #9e7ff0;
+  }
+
+  .ms-chat-btn--viber svg {
+    color: #a88bf5;
+    flex: none;
+  }
+
+  .ms-chat-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 15px;
+    background: rgba(6, 24, 36, 0.94);
+    color: #fff;
+    border: 1px solid rgba(255, 105, 0, 0.65);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .ms-chat-trigger:hover {
+    background: #0b2636;
+    border-color: #ff6900;
+  }
+
+  .ms-chat-trigger__icon {
+    color: #25d366;
+    flex: none;
+  }
+
+  @media (max-width: 640px) {
+    .ms-floating-chat {
+      right: 12px;
+      bottom: 12px;
+    }
+
+    .ms-chat-trigger {
+      min-height: 42px;
+      padding: 0 13px;
+      font-size: 10.5px;
+    }
+  }
+</style>
+
+<script>
+  function initFloatingChat() {
+    const root = document.querySelector<HTMLElement>('[data-floating-chat]');
+    if (!root || root.dataset.ready === 'true') return;
+    root.dataset.ready = 'true';
+
+    const toggle = root.querySelector<HTMLButtonElement>('[data-chat-toggle]');
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-chat-close]');
+    const panel = root.querySelector<HTMLElement>('#ms-chat-panel');
+    const waLink = root.querySelector<HTMLAnchorElement>('[data-wa-link]');
+    const viberLink = root.querySelector<HTMLAnchorElement>('[data-viber-link]');
+
+    const cleanPageName = () => {
+      const rawTitle = document.title.split('·')[0]?.trim() || '';
+      const h1Text = document.querySelector('h1')?.textContent?.replace(/\s+/g, ' ').trim() || '';
+      return rawTitle || h1Text || 'Početna strana';
+    };
+
+    const refreshLinks = () => {
+      const pageLabel = cleanPageName();
+      const msg = `Zdravo, javljam se sa stranice "${pageLabel}" (${window.location.pathname}) povodom tehničkog upita.`;
+      if (waLink) {
+        const digits = waLink.dataset.waDigits || '38166241386';
+        waLink.href = `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+      }
+      if (viberLink) {
+        const num = viberLink.dataset.viberNum || '+38166241386';
+        viberLink.href = `viber://chat?number=${encodeURIComponent(num)}&draft=${encodeURIComponent(msg)}`;
+      }
+    };
+
+    const setOpen = (open: boolean) => {
+      if (!panel || !toggle) return;
+      if (open) refreshLinks();
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    refreshLinks();
+    toggle?.addEventListener('click', () => setOpen(panel?.hidden !== false));
+    closeBtn?.addEventListener('click', () => setOpen(false));
+    document.addEventListener('click', (event) => {
+      if (!root.contains(event.target as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+
+  initFloatingChat();
+  document.addEventListener('astro:page-load', initFloatingChat);
+</script>

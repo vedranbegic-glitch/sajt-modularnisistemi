@@ -1,0 +1,378 @@
+---
+interface Props {
+  formName: string;
+  systemValue: string;
+  heading: string;
+  subheading: string;
+  messageLabel?: string;
+  messagePlaceholder: string;
+  submitLabel: string;
+}
+
+const {
+  formName,
+  systemValue,
+  heading,
+  subheading,
+  messageLabel = 'Opis zadatka i osnovni parametri *',
+  messagePlaceholder,
+  submitLabel,
+} = Astro.props;
+---
+
+<div class="lp-form-card" id="upit-forma">
+  <div class="lp-form-card__top">
+    <span>DIREKTAN INŽENJERSKI UPIT</span>
+    <span>ODGOVOR U ROKU OD 24H</span>
+  </div>
+  <h3>{heading}</h3>
+  <p class="lp-form-card__sub">{subheading}</p>
+
+  <form
+    class="lp-form"
+    data-lp-form
+    name={formName}
+    method="POST"
+    action="/hvala/"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    enctype="multipart/form-data"
+  >
+    <input type="hidden" name="form-name" value={formName} />
+    <input type="hidden" name="system" value={systemValue} />
+    <input type="hidden" name="utm_source" value="" />
+    <input type="hidden" name="utm_medium" value="" />
+    <input type="hidden" name="utm_campaign" value="" />
+    <input type="hidden" name="utm_content" value="" />
+    <input type="hidden" name="landing_url" value="" />
+
+    <p class="lp-trap" aria-hidden="true">
+      <label>Ostavite prazno <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <div class="lp-form__row">
+      <label>
+        Ime i prezime *
+        <input name="name" type="text" autocomplete="name" required placeholder="Ime i prezime" />
+      </label>
+      <label>
+        Kompanija / biro
+        <input name="company" type="text" autocomplete="organization" placeholder="Naziv firme (opciono)" />
+      </label>
+    </div>
+
+    <div class="lp-form__row">
+      <label>
+        Email adresa *
+        <input name="email" type="email" autocomplete="email" required placeholder="ime@kompanija.rs" />
+      </label>
+      <label>
+        Telefon *
+        <input name="phone" type="tel" autocomplete="tel" required placeholder="+381 6..." />
+      </label>
+    </div>
+
+    <label>
+      {messageLabel}
+      <textarea name="message" rows="4" required placeholder={messagePlaceholder}></textarea>
+    </label>
+
+    <div class="lp-upload">
+      <label class="lp-upload__title" for={`${formName}-file`}>
+        Priložite skicu, crtež ili fotografiju (opciono)
+      </label>
+      <div class="lp-upload__box">
+        <input
+          id={`${formName}-file`}
+          name="project-file"
+          type="file"
+          data-lp-file
+          accept=".pdf,.dwg,.dxf,.step,.stp,.zip,.rar,.png,.jpg,.jpeg,.webp"
+        />
+        <span aria-hidden="true">↥</span>
+        <strong data-lp-filename>Kliknite za izbor datoteke</strong>
+        <small>PDF, DWG, DXF, STEP, ZIP, JPG, PNG, WEBP · do 8 MB</small>
+      </div>
+    </div>
+
+    <button type="submit" class="lp-submit" data-lp-submit>
+      <span>{submitLabel}</span>
+      <span aria-hidden="true">↗</span>
+    </button>
+
+    <p class="lp-privacy">
+      Vaši nacrti i podaci čuvaju se kao poslovna tajna. <a href="/privatnost/">Politika privatnosti</a>.
+    </p>
+
+    <p class="lp-status" data-lp-status role="alert" aria-live="polite" hidden></p>
+  </form>
+</div>
+
+<style>
+  .lp-form-card {
+    background: #fff;
+    color: #0e2332;
+    border: 1px solid #cfdbe1;
+    padding: 24px 26px 26px;
+    box-shadow: 0 20px 50px rgba(4, 17, 27, 0.22);
+    scroll-margin-top: 86px;
+  }
+
+  .lp-form-card * {
+    box-sizing: border-box;
+  }
+
+  .lp-form-card__top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #dde6eb;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #c85206;
+  }
+
+  .lp-form-card__top span:last-child {
+    color: #657c8a;
+  }
+
+  .lp-form-card h3 {
+    margin: 16px 0 6px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  .lp-form-card__sub {
+    margin: 0 0 18px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #5c7382;
+  }
+
+  .lp-form {
+    display: grid;
+    gap: 14px;
+  }
+
+  .lp-trap {
+    display: none;
+  }
+
+  .lp-form__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .lp-form label {
+    display: grid;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0e2332;
+  }
+
+  .lp-form input[type='text'],
+  .lp-form input[type='email'],
+  .lp-form input[type='tel'],
+  .lp-form textarea {
+    width: 100%;
+    border: 1px solid #ccd8df;
+    background: #f8fafb;
+    color: #0e2332;
+    padding: 11px 12px;
+    font: 500 13.5px Manrope, system-ui, sans-serif;
+    border-radius: 0;
+  }
+
+  .lp-form input:focus,
+  .lp-form textarea:focus {
+    outline: 2px solid #ff6900;
+    outline-offset: 1px;
+  }
+
+  .lp-form textarea {
+    resize: vertical;
+    min-height: 98px;
+  }
+
+  .lp-upload__title {
+    margin-bottom: 6px;
+  }
+
+  .lp-upload__box {
+    position: relative;
+    padding: 13px;
+    border: 1px dashed #b3c4ce;
+    background: #f8fafb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .lp-upload__box input[type='file'] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
+  .lp-upload__box span {
+    color: #ff6900;
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  .lp-upload__box strong {
+    font-size: 12.5px;
+    color: #0e2332;
+  }
+
+  .lp-upload__box small {
+    font-size: 10.5px;
+    color: #637987;
+  }
+
+  .lp-submit {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 0;
+    background: #ff6900;
+    color: #061723;
+    font: 800 12.5px Manrope, system-ui, sans-serif;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+
+  .lp-submit:hover {
+    background: #ff842b;
+  }
+
+  .lp-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .lp-submit span:last-child {
+    font-size: 18px;
+  }
+
+  .lp-privacy {
+    margin: 0;
+    font-size: 11px;
+    color: #647b89;
+    line-height: 1.5;
+  }
+
+  .lp-privacy a {
+    color: #0e2332;
+    text-decoration: underline;
+  }
+
+  .lp-status {
+    margin: 0;
+    padding: 11px 13px;
+    background: #fff0ea;
+    border-left: 3px solid #cf471f;
+    color: #8b2b11;
+    font-size: 12px;
+  }
+
+  .lp-status[hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 560px) {
+    .lp-form-card {
+      padding: 20px 18px;
+    }
+
+    .lp-form__row {
+      grid-template-columns: 1fr;
+    }
+
+    .lp-form input[type='text'],
+    .lp-form input[type='email'],
+    .lp-form input[type='tel'],
+    .lp-form textarea {
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  function initLpForms() {
+    const MAX_BYTES = 8 * 1024 * 1024;
+    document.querySelectorAll<HTMLFormElement>('[data-lp-form]').forEach((form) => {
+      if (form.dataset.ready === 'true') return;
+      form.dataset.ready = 'true';
+
+      const fileInput = form.querySelector<HTMLInputElement>('[data-lp-file]');
+      const fileLabel = form.querySelector<HTMLElement>('[data-lp-filename]');
+      const status = form.querySelector<HTMLElement>('[data-lp-status]');
+      const submitBtn = form.querySelector<HTMLButtonElement>('[data-lp-submit]');
+
+      const showError = (msg: string) => {
+        if (!status) return;
+        status.textContent = msg;
+        status.hidden = false;
+      };
+
+      fileInput?.addEventListener('change', () => {
+        const file = fileInput.files?.[0];
+        if (!file) {
+          if (fileLabel) fileLabel.textContent = 'Kliknite za izbor datoteke';
+          return;
+        }
+        if (file.size > MAX_BYTES) {
+          fileInput.value = '';
+          if (fileLabel) fileLabel.textContent = 'Kliknite za izbor datoteke';
+          showError('Datoteka prelazi 8 MB. Pošaljite link u poruci ili nam pišite na kontakt@modularnisistemi.com.');
+          return;
+        }
+        if (fileLabel) fileLabel.textContent = file.name;
+        if (status) status.hidden = true;
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        if (fileInput?.files?.[0] && fileInput.files[0].size > MAX_BYTES) {
+          showError('Datoteka prelazi 8 MB.');
+          return;
+        }
+        if (status) status.hidden = true;
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            body: new FormData(form),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          window.location.assign('/hvala/');
+        } catch {
+          showError('Slanje trenutno nije uspelo. Pokušajte ponovo ili pošaljite upit na kontakt@modularnisistemi.com.');
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    });
+  }
+
+  initLpForms();
+  document.addEventListener('astro:page-load', initLpForms);
+</script>

@@ -5,6 +5,20 @@ import LightboxModal from '../components/LightboxModal.astro';
 // Galerija koristi postojeće WEBP fotografije; sadržaj se kasnije menja samo ovde.
 const gallery = [
   {
+    id: 'masine', label: '3D i industrijske mašine',
+    images: [
+      { src: '/images/3d-i-masine/punilica-linija.webp', title: 'Automatska punilica · Inženjering', alt: 'Automatska inox punilica na proizvodnoj liniji', desc: 'Razvoj i izrada dozirnih i procesnih linija od nerđajućeg čelika.' },
+      { src: '/images/3d-i-masine/procesni-sudovi.webp', title: 'Procesni sudovi · Prehrambena oprema', alt: 'Inox procesni sudovi i vakuum uparivači', desc: 'Projektovanje i izrada procesnih sudova prema zahtevima pogona.' },
+    ],
+  },
+  {
+    id: 'uvc', label: 'UV-C sistemi',
+    images: [
+      { src: '/images/uv-c/uv-c-tunel-na-transporteru.webp', title: 'UV-C tunel · Transportna traka', alt: 'Inox UV-C tunel za dezinfekciju na transporteru', desc: 'Površinska UV-C dezinfekcija sirovina i ambalaže na liniji.' },
+      { src: '/images/uv-c/uv-hunter.webp', title: 'UV-Hunter · Dezinfekcija vazduha 24/7', alt: 'Zidni zatvoreni protočni UV-C uređaj UV-Hunter', desc: 'Zatvoreni protočni UV-C uređaj za rad u prisustvu ljudi.' },
+    ],
+  },
+  {
     id: 'inox', label: 'Inox odvodnjavanje',
     images: [
       { src: '/images/inox/skriveni-modularni-inox-kanal-s-forma-bazen-suva-plaza.webp', title: 'S-forma · Linija koja prati prostor', alt: 'S-forma inox kanalice uz bazen', desc: 'Prikaz primene inox odvodnjavanja uz bazen.' },

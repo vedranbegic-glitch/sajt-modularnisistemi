@@ -1,6 +1,6 @@
 ---
 import BuyerGuide from "../components/BuyerGuide.astro";
-
+import CaseStudiesShowcase from "../components/CaseStudiesShowcase.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AREA_SERVED } from '../data/siteData';
 
@@ -77,6 +77,30 @@ const engineeringPageSchema = {
     },
     {
       '@type': 'VideoObject',
+      '@id': 'https://modularnisistemi.com/projektovanje-i-3d-modelovanje/#video-vakuum-glava',
+      name: 'Vakuum glava za vađenje sira — od 3D CAD simulacije do rada u pogonu',
+      description: 'Prikaz stvarnog rada pneumatsko-vakuumske glave za vađenje sira iz kalupa razvijene na osnovu 3D CAD modela.',
+      thumbnailUrl: ['https://modularnisistemi.com/images/3d-i-masine/vakuum-glava-rad-poster.webp'],
+      uploadDate: '2026-03-10T08:00:00+01:00',
+      contentUrl: 'https://modularnisistemi.com/videos/3d-i-masine/vakuum-glava-sir-rad.mp4',
+      embedUrl: 'https://modularnisistemi.com/projektovanje-i-3d-modelovanje/#studije-slucaja',
+      inLanguage: 'sr-RS',
+      publisher: { '@id': 'https://modularnisistemi.com/#organization' },
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': 'https://modularnisistemi.com/projektovanje-i-3d-modelovanje/#video-spona-1mm',
+      name: 'Spona 1 mm — brizgani otpresak iz serijskog alata u Kini',
+      description: 'Verifikacija prvog otpreska nivelacione spone 1 mm sa grane iz alata izrađenog u Kini prema našem STEP 3D modelu.',
+      thumbnailUrl: ['https://modularnisistemi.com/images/3d-i-masine/spona-1mm-alat-kina-poster.webp'],
+      uploadDate: '2026-03-10T08:00:00+01:00',
+      contentUrl: 'https://modularnisistemi.com/videos/3d-i-masine/spona-1mm-alat-kina.mp4',
+      embedUrl: 'https://modularnisistemi.com/projektovanje-i-3d-modelovanje/#studije-slucaja',
+      inLanguage: 'sr-RS',
+      publisher: { '@id': 'https://modularnisistemi.com/#organization' },
+    },
+    {
+      '@type': 'VideoObject',
       '@id': 'https://modularnisistemi.com/projektovanje-i-3d-modelovanje/#video-sklopivi-mehanizam',
       name: '3D konstrukciona studija — Sklopivi mehanizam',
       description: '3D CAD model i konstrukciona studija kretanja povezanih elemenata i njihovog usklađenog preklapanja.',
@@ -128,9 +152,9 @@ const engineeringPageSchema = {
 
           <div class="actions">
 
-            <a class="btn primary" href="#pristup">Naše usluge <span aria-hidden="true">↗</span></a>
+            <a class="btn primary" href={inquiry}>Pošaljite skicu ili zadatak <span aria-hidden="true">↗</span></a>
 
-            <a class="btn secondary" href={inquiry}>Pošaljite upit <span aria-hidden="true">↗</span></a>
+            <a class="btn secondary" href="#studije-slucaja">Realizovani projekti <span aria-hidden="true">↗</span></a>
 
           </div>
 
@@ -150,9 +174,11 @@ const engineeringPageSchema = {
 
       </div>
 
-      <div class="wrap rail"><span>PROJEKTOVANJE I RAZVOJ</span><span>3D MODELOVANJE</span><span>TEHNIČKA DOKUMENTACIJA</span></div>
+      <div class="wrap rail"><span>PROJEKTOVANJE I RAZVOJ</span><span>3D MODELOVANJE (STEP / DXF / DWG)</span><span>NAMENSKE MAŠINE I ALATI</span></div>
 
     </section>
+
+    <CaseStudiesShowcase mode="detailed" />
 
 
 

@@ -1,0 +1,228 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import LpLeadForm from '../../components/LpLeadForm.astro';
+import { UVC_CATEGORIES, IMLEK_PROOF, INVITRO_LAB_PROOF } from '../../data/uvcSystems';
+---
+
+<LandingLayout
+  title="Industrijski i HVAC UV-C sistemi za dezinfekciju"
+  description="Inox UV-C tuneli za trake, moduli za punilice, protočni uređaji (UV-G 200, UV-Hunter) i HVAC UV-C sistemi. Dokazano: 99,00% manje plesni (AD Imlek) i ISO 17025 izveštaji."
+  ogImage="/images/uv-c/uv-c-tunel-na-transporteru.webp"
+  preloadImage="/images/uv-c/uv-c-tunel-na-transporteru.webp"
+  ctaLabel="Zatražite proračun UV-C sistema"
+>
+  <section class="lp-hero">
+    <div class="lp-wrap lp-hero__grid">
+      <div class="lp-hero__copy">
+        <p class="lp-kicker"><span></span> INDUSTRIJSKA I HVAC UV-C DEZINFEKCIJA (253,7 nm)</p>
+        <h1>
+          Eliminišite plesni i bakterije u pogonu <em>bez hemikalija i zastoja linije.</em>
+        </h1>
+        <p class="lp-lead">
+          Projektujemo i izrađujemo inox UV-C tunele za transportne trake, UV-Smart module za pakerice i punilice, zatvorene protočne uređaje za rad u prisustvu ljudi (24/7) i HVAC UV-C sisteme.
+        </p>
+
+        <div class="lp-hero-kpis">
+          <div class="lp-kpi">
+            <strong>99,00%</strong>
+            <span>redukcija kolonija plesni u vazduhu komore od 530 m³ (AD Imlek — Mlekara Zaječar)</span>
+          </div>
+          <div class="lp-kpi">
+            <strong>-87,6%</strong>
+            <span>koliformnih bakterija i -85,6% Enterobacteriaceae (In vitro LAB, SRPS ISO/IEC 17025)</span>
+          </div>
+        </div>
+
+        <ul class="lp-checks">
+          <li><strong>Hladna, suva dezinfekcija (253,7 nm)</strong> — bez ozona, vlage i promene ukusa/boje proizvoda</li>
+          <li><strong>Proračun UV-C doze (mJ/cm²)</strong> prema zapremini komore (m³) ili brzini trake (m/min)</li>
+          <li><strong>Inox AISI 304 konstrukcija</strong> po meri vaše postojeće linije ili ventilacionog kanala</li>
+        </ul>
+      </div>
+
+      <LpLeadForm
+        formName="lp-uv-c-sistemi"
+        systemValue="uv-c"
+        heading="Zatražite besplatan proračun UV-C sistema"
+        subheading="Unesite zapreminu prostora (m³), protok HVAC kanala ili dimenzije trake i vrstu proizvoda."
+        messageLabel="Parametri prostora ili proizvodne linije *"
+        messagePlaceholder="Npr. komora za zrenje 400 m³ (rad u prisustvu ljudi), ili transportna traka širine 600 mm za povrće/ambalažu, ili HVAC kanal..."
+        submitLabel="Zatražite proračun i ponudu"
+      />
+    </div>
+  </section>
+
+  <!-- DOKAZI: AD IMLEK + IN VITRO LAB TABELA -->
+  <section class="lp-proof">
+    <div class="lp-wrap">
+      <header class="lp-sec-head">
+        <div>
+          <p class="lp-kicker lp-kicker--dark"><span></span> ZVANIČNI LABORATORIJSKI I TERENSKI DOKAZI</p>
+          <h2>Brojke potvrđene u <em>akreditovanoj laboratoriji i mlekari.</em></h2>
+        </div>
+      </header>
+
+      <div class="lp-proof__grid">
+        <article class="lp-imlek">
+          <span class="lp-badge">{IMLEK_PROOF.badge}</span>
+          <div class="lp-imlek__num">
+            <strong>{IMLEK_PROOF.metric}</strong>
+            <span>{IMLEK_PROOF.metricLabel}</span>
+          </div>
+          <h3>{IMLEK_PROOF.client} · {IMLEK_PROOF.facility}</h3>
+          <p>{IMLEK_PROOF.summary}</p>
+          <a href={IMLEK_PROOF.pdfHref} target="_blank" rel="noopener noreferrer">
+            {IMLEK_PROOF.pdfLabel} ↗
+          </a>
+        </article>
+
+        <article class="lp-lab">
+          <span class="lp-badge lp-badge--orange">{INVITRO_LAB_PROOF.badge}</span>
+          <h3>{INVITRO_LAB_PROOF.labName}</h3>
+          <p>{INVITRO_LAB_PROOF.sampleInfo}.</p>
+          <div class="lp-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mikrobiološki parametar</th>
+                  <th>Pre UV (622)</th>
+                  <th>Posle UV (624)</th>
+                  <th>Redukcija</th>
+                </tr>
+              </thead>
+              <tbody>
+                {INVITRO_LAB_PROOF.rows.map((r) => (
+                  <tr>
+                    <td><strong>{r.parameter}</strong></td>
+                    <td>{r.beforeUv}</td>
+                    <td><strong>{r.afterUv}</strong></td>
+                    <td><span class="lp-delta">{r.reduction}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="lp-lab__pdfs">
+            <a href={INVITRO_LAB_PROOF.pdfBeforeHref} target="_blank" rel="noopener noreferrer">{INVITRO_LAB_PROOF.pdfBeforeLabel} ↗</a>
+            <a href={INVITRO_LAB_PROOF.pdfAfterHref} target="_blank" rel="noopener noreferrer">{INVITRO_LAB_PROOF.pdfAfterLabel} ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 KATEGORIJA -->
+  <section class="lp-cats">
+    <div class="lp-wrap">
+      <header class="lp-sec-head">
+        <div>
+          <p class="lp-kicker lp-kicker--dark"><span></span> 5 KATEGORIJA UV-C OPREME</p>
+          <h2>Sistemi za vazduh, površine, <em>trake i HVAC kanale.</em></h2>
+        </div>
+      </header>
+
+      <div class="lp-cats__grid">
+        {UVC_CATEGORIES.map((cat) => (
+          <article class="lp-cat-card">
+            <div class="lp-cat-card__img">
+              <img src={cat.id === 'zatvoreni-protocni-uv-c-uredjaji' ? '/images/uv-c/uv-hunter.webp' : cat.primaryImage} alt={cat.primaryAlt} loading="lazy" decoding="async" />
+              <span>{cat.number}</span>
+            </div>
+            <div class="lp-cat-card__body">
+              <small>{cat.code}</small>
+              <h3>{cat.title}</h3>
+              <p>{cat.subtitle}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-bottom-cta">
+    <div class="lp-wrap lp-bottom-cta__inner">
+      <div>
+        <p class="lp-kicker"><span></span> DIMENZIONISANJE PO MERI POGONA</p>
+        <h2>Dobijte tačan proračun UV-C snage za vaš prostor ili liniju.</h2>
+      </div>
+      <a class="lp-big-btn" href="#upit-forma">
+        <span>Pošaljite parametre za proračun</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </section>
+</LandingLayout>
+
+<style>
+  .lp-wrap { width: min(1240px, calc(100% - 40px)); margin-inline: auto; }
+  .lp-kicker { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: #ff8f45; text-transform: uppercase; }
+  .lp-kicker--dark { color: #c75106; }
+  .lp-kicker span { width: 20px; height: 2px; background: #ff6900; flex: none; }
+  em { font-style: normal; color: #ff6900; }
+
+  .lp-hero { background: radial-gradient(ellipse at 72% 20%, #113244 0%, #061824 56%, #04111a 100%); color: #fff; padding: 46px 0 56px; }
+  .lp-hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr); gap: 40px; align-items: start; }
+  .lp-hero h1 { margin: 18px 0 15px; font-size: clamp(32px, 3.7vw, 50px); font-weight: 800; line-height: 1.08; letter-spacing: -0.048em; }
+  .lp-lead { margin: 0; font-size: 15px; line-height: 1.72; color: #bdd0dc; max-width: 560px; }
+
+  .lp-hero-kpis { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lp-kpi { padding: 15px 16px; background: rgba(255, 105, 0, 0.1); border-left: 3px solid #ff6900; }
+  .lp-kpi strong { display: block; font-size: 30px; font-weight: 800; color: #ff8f42; line-height: 1; }
+  .lp-kpi span { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: #dbe7ef; }
+
+  .lp-checks { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .lp-checks li { position: relative; padding-left: 23px; font-size: 13.5px; line-height: 1.55; color: #dce7ee; }
+  .lp-checks li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #ff6900; font-weight: 800; }
+
+  .lp-proof { padding: 62px 0 66px; background: #fff; border-bottom: 1px solid #d7e1e6; }
+  .lp-sec-head { margin-bottom: 26px; }
+  .lp-sec-head h2 { margin: 11px 0 0; font-size: clamp(27px, 2.9vw, 40px); font-weight: 800; letter-spacing: -0.045em; }
+  .lp-proof__grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 20px; }
+
+  .lp-imlek { background: #061824; color: #fff; padding: 26px 28px; display: flex; flex-direction: column; border: 1px solid #223e4f; }
+  .lp-badge { font-size: 9.5px; font-weight: 800; letter-spacing: 0.12em; color: #ff9852; }
+  .lp-badge--orange { color: #c85106; }
+  .lp-imlek__num { margin: 18px 0 16px; padding: 16px 18px; background: rgba(255,105,0,0.12); border-left: 3px solid #ff6900; }
+  .lp-imlek__num strong { display: block; font-size: 48px; font-weight: 800; color: #ff8e3e; line-height: 1; }
+  .lp-imlek__num span { display: block; margin-top: 6px; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+  .lp-imlek h3, .lp-lab h3 { margin: 6px 0 8px; font-size: 19px; font-weight: 800; }
+  .lp-imlek p { margin: 0 0 18px; font-size: 13px; line-height: 1.68; color: #bdd0dc; }
+  .lp-imlek a { margin-top: auto; color: #ff9a55; font-size: 12px; font-weight: 800; text-decoration: none; }
+
+  .lp-lab { background: #f8fafb; border: 1px solid #d4dfe5; padding: 26px 28px; display: flex; flex-direction: column; }
+  .lp-lab p { margin: 0 0 14px; font-size: 12.5px; color: #5b7180; line-height: 1.6; }
+  .lp-table-wrap { overflow-x: auto; background: #fff; border: 1px solid #d4dfe5; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+  th { background: #081e2c; color: #fff; padding: 10px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+  td { padding: 10px; border-bottom: 1px solid #e4ebef; }
+  .lp-delta { display: inline-block; padding: 3px 7px; background: #fff1e6; border: 1px solid #ffc299; color: #b94800; font-weight: 800; }
+  .lp-lab__pdfs { margin-top: 14px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .lp-lab__pdfs a { color: #0e2332; font-size: 12px; font-weight: 800; text-decoration: underline; }
+
+  .lp-cats { padding: 62px 0 68px; background: #f2f5f7; }
+  .lp-cats__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .lp-cat-card { background: #fff; border: 1px solid #d5dfe4; display: flex; flex-direction: column; }
+  .lp-cat-card__img { position: relative; aspect-ratio: 16 / 10; background: #0a202f; overflow: hidden; }
+  .lp-cat-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lp-cat-card__img span { position: absolute; top: 10px; left: 10px; padding: 3px 8px; background: #061824; color: #ff8f45; font-size: 10px; font-weight: 800; }
+  .lp-cat-card__body { padding: 18px 20px 20px; }
+  .lp-cat-card__body small { font-size: 9.5px; font-weight: 800; letter-spacing: 0.11em; color: #c75106; }
+  .lp-cat-card__body h3 { margin: 8px 0 6px; font-size: 17px; font-weight: 800; line-height: 1.25; }
+  .lp-cat-card__body p { margin: 0; font-size: 12.5px; color: #5b7180; line-height: 1.55; }
+
+  .lp-bottom-cta { background: #061824; color: #fff; padding: 48px 0; }
+  .lp-bottom-cta__inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+  .lp-bottom-cta h2 { margin: 10px 0 0; font-size: clamp(23px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.04em; }
+  .lp-big-btn { display: inline-flex; align-items: center; gap: 16px; min-height: 48px; padding: 0 20px; background: #ff6900; color: #061824; font-size: 12px; font-weight: 800; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+
+  @media (max-width: 980px) {
+    .lp-hero__grid, .lp-proof__grid { grid-template-columns: 1fr; }
+    .lp-cats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lp-bottom-cta__inner { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 600px) {
+    .lp-wrap { width: calc(100% - 28px); }
+    .lp-hero-kpis, .lp-cats__grid { grid-template-columns: 1fr; }
+  }
+</style>

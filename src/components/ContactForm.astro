@@ -16,6 +16,11 @@ import { CONTACT } from '../data/siteData';
   </div>
 
   <form id="contact-form" class="space-y-5" onsubmit="event.preventDefault(); window.handleContactSubmit();">
+    <input type="hidden" name="utm_source" value="" />
+    <input type="hidden" name="utm_medium" value="" />
+    <input type="hidden" name="utm_campaign" value="" />
+    <input type="hidden" name="utm_content" value="" />
+    <input type="hidden" name="landing_url" value="" />
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
       <div>
         <label for="contact-name" class="block text-xs uppercase tracking-architectural font-semibold text-slate-surface mb-2">

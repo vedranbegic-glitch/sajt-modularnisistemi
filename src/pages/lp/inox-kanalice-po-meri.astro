@@ -1,0 +1,172 @@
+---
+import LandingLayout from '../../layouts/LandingLayout.astro';
+import LpLeadForm from '../../components/LpLeadForm.astro';
+import { inoxProducts } from '../../data/inoxProducts';
+
+const heroImage = '/images/engineering/hero-inox-s-forma-16x9.webp';
+const formImages: Record<string, string> = {
+  'ravni-modularni-inox-kanal': '/images/engineering/hero-inox-ravna-16x9.webp',
+  'lucni-inox-kanal': '/images/engineering/hero-inox-lucna-16x9.webp',
+  'kruzni-inox-kanal': '/images/engineering/hero-inox-kruzna-16x9.webp',
+  'elipsasti-inox-kanal': '/images/engineering/hero-inox-elipsasta-16x9.webp',
+  's-forma-kanalica': '/images/engineering/hero-inox-s-forma-16x9.webp',
+};
+---
+
+<LandingLayout
+  title="Inox i šlic kanalice po meri za bazene i terase"
+  description="Inox kanalice po meri u 5 geometrija (ravna, lučna, kružna, elipsasta, S-forma) od lima 2,0 mm AISI 304/316 sa skrivenim prorezom i nivelirajućim stopama."
+  ogImage={heroImage}
+  preloadImage={heroImage}
+  ctaLabel="Pošaljite skicu trase"
+>
+  <section class="lp-hero">
+    <div class="lp-wrap lp-hero__grid">
+      <div class="lp-hero__copy">
+        <p class="lp-kicker"><span></span> ARHITEKTONsko INOX ODVODNJAVANJE PO MERI</p>
+        <h1>
+          Ne mora svaka kanalica da bude prava — <em>5 geometrija od inox lima 2,0 mm.</em>
+        </h1>
+        <p class="lp-lead">
+          Projektujemo i izrađujemo ravne, lučne, kružne, elipsaste i S-forma inox kanale sa skrivenim prorezom (šlic) ili rešetkom za bazene, suve plaže, luksuzne terase i partere u Srbiji i regionu.
+        </p>
+
+        <ul class="lp-checks">
+          <li><strong>5 geometrija po vašem radijusu:</strong> ravna, lučna, kružna, elipsasta i S-forma</li>
+          <li><strong>Lim debljine 2,0 mm (AISI 304 i AISI 316)</strong> — otpornost na hlor, so i opterećenje</li>
+          <li><strong>Skriveni prorez ispod kamena/keramike</strong> sa fabričkim padom i nivelirajućim stopama</li>
+          <li><strong>Tehnička razrada iz DWG crteža ili ručne skice</strong> sa merama prostora</li>
+        </ul>
+
+        <div class="lp-hero-photo">
+          <img src={heroImage} alt="Inox S-forma kanalica od lima 2 mm sa nivelirajućim stopama" width="900" height="506" fetchpriority="high" />
+          <span>S-FORMA · SKRIVENI PROREZ · AISI 304 / 316 (2,0 mm)</span>
+        </div>
+      </div>
+
+      <LpLeadForm
+        formName="lp-inox-kanalice"
+        systemValue="inox"
+        heading="Pošaljite skicu trase ili DWG osnovu"
+        subheading="Navedite približnu dužinu, oblik (ravna, lučna, S-forma...) i namenu (bazen, terasa, parter)."
+        messageLabel="Opis trase, dimenzije i vrsta obloge *"
+        messagePlaceholder="Npr. lučna ili S-forma kanalica oko bazena dužine ~12 m, skriveni prorez za keramiku 2 cm, AISI 316..."
+        submitLabel="Zatražite tehničko rešenje i ponudu"
+      />
+    </div>
+  </section>
+
+  <!-- 5 GEOMETRIJA -->
+  <section class="lp-geoms">
+    <div class="lp-wrap">
+      <header class="lp-sec-head">
+        <div>
+          <p class="lp-kicker lp-kicker--dark"><span></span> PET GEOMETRIJA BEZ OGRANIČENJA</p>
+          <h2>Kanal prati arhitekturu <em>vašeg prostora.</em></h2>
+        </div>
+        <p>Svaki modularni segment izrađuje se sa prirubnicama za spajanje, zaptivanjem i stopama za milimetarsku nivelaciju pre betoniranja.</p>
+      </header>
+
+      <div class="lp-geoms__grid">
+        {inoxProducts.map((p) => (
+          <article class="lp-geom-card">
+            <div class="lp-geom-card__img">
+              <img src={formImages[p.slug] ?? p.image} alt={p.alt} loading="lazy" decoding="async" />
+              <span>{p.number}</span>
+            </div>
+            <div class="lp-geom-card__body">
+              <h3>{p.name}</h3>
+              <p>{p.short}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="lp-details-row">
+        <figure>
+          <img src="/images/engineering/zavrsetak-kanala-premium.webp" alt="Završetak inox kanala sa presekom" loading="lazy" />
+          <figcaption><strong>01 / Završetak i presek kanala</strong><span>Lim 2,0 mm sa skrivenim prorezom</span></figcaption>
+        </figure>
+        <figure>
+          <img src="/images/engineering/spoj-segmenata-premium.webp" alt="Prirubnički spoj modularnih inox segmenata" loading="lazy" />
+          <figcaption><strong>02 / Prirubnički spoj segmenata</strong><span>Vijčana veza za kontinualne krivine</span></figcaption>
+        </figure>
+        <figure>
+          <img src="/images/engineering/nivelirajuca-stopa-premium.webp" alt="Nivelirajuća stopa inox kanalice" loading="lazy" />
+          <figcaption><strong>03 / Nivelirajuća stopa</strong><span>Precizno ravnanje sa kotom gotovog poda</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="lp-bottom-cta">
+    <div class="lp-wrap lp-bottom-cta__inner">
+      <div>
+        <p class="lp-kicker"><span></span> ZA ARHITEKTE, IZVOĐAČE I INVESTITORE</p>
+        <h2>Imate zakrivljen bazen, kružnu fontanu ili zahtevnu terasu?</h2>
+      </div>
+      <a class="lp-big-btn" href="#upit-forma">
+        <span>Pošaljite nacrt ili skicu</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+    </div>
+  </section>
+</LandingLayout>
+
+<style>
+  .lp-wrap { width: min(1240px, calc(100% - 40px)); margin-inline: auto; }
+  .lp-kicker { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: #ff8f45; text-transform: uppercase; }
+  .lp-kicker--dark { color: #c75106; }
+  .lp-kicker span { width: 20px; height: 2px; background: #ff6900; flex: none; }
+  em { font-style: normal; color: #ff6900; }
+
+  .lp-hero { background: radial-gradient(ellipse at 72% 20%, #133344 0%, #061824 56%, #04111a 100%); color: #fff; padding: 46px 0 56px; }
+  .lp-hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr); gap: 40px; align-items: start; }
+  .lp-hero h1 { margin: 18px 0 15px; font-size: clamp(32px, 3.7vw, 50px); font-weight: 800; line-height: 1.08; letter-spacing: -0.048em; }
+  .lp-lead { margin: 0; font-size: 15px; line-height: 1.72; color: #bdd0dc; max-width: 560px; }
+
+  .lp-checks { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .lp-checks li { position: relative; padding-left: 23px; font-size: 13.5px; line-height: 1.55; color: #dce7ee; }
+  .lp-checks li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #ff6900; font-weight: 800; }
+
+  .lp-hero-photo { margin-top: 24px; position: relative; border: 1px solid #2b4757; overflow: hidden; background: #142634; }
+  .lp-hero-photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .lp-hero-photo span { position: absolute; left: 14px; bottom: 12px; padding: 5px 10px; background: rgba(6,24,36,0.88); border: 1px solid rgba(255,105,0,0.55); font-size: 9.5px; font-weight: 800; letter-spacing: 0.11em; color: #fff; }
+
+  .lp-geoms { padding: 64px 0 70px; background: #f2f5f7; }
+  .lp-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 28px; }
+  .lp-sec-head h2 { margin: 11px 0 0; font-size: clamp(28px, 3vw, 42px); font-weight: 800; letter-spacing: -0.045em; }
+  .lp-sec-head > p { margin: 0; max-width: 400px; font-size: 13.5px; color: #5b7180; line-height: 1.65; }
+
+  .lp-geoms__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .lp-geom-card { background: #fff; border: 1px solid #d4dfe5; display: flex; flex-direction: column; }
+  .lp-geom-card__img { position: relative; aspect-ratio: 16 / 10; background: #222629; overflow: hidden; }
+  .lp-geom-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lp-geom-card__img span { position: absolute; top: 8px; left: 8px; padding: 3px 7px; background: #061824; color: #ff8e42; font-size: 10px; font-weight: 800; }
+  .lp-geom-card__body { padding: 14px 15px 16px; }
+  .lp-geom-card__body h3 { margin: 0 0 6px; font-size: 15px; font-weight: 800; line-height: 1.25; }
+  .lp-geom-card__body p { margin: 0; font-size: 12px; color: #5c7280; line-height: 1.5; }
+
+  .lp-details-row { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .lp-details-row figure { margin: 0; background: #061824; color: #fff; border: 1px solid #223e4f; }
+  .lp-details-row img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .lp-details-row figcaption { padding: 13px 16px; }
+  .lp-details-row strong { display: block; font-size: 14px; }
+  .lp-details-row span { display: block; margin-top: 3px; font-size: 11.5px; color: #a7bcc8; }
+
+  .lp-bottom-cta { background: #061824; color: #fff; padding: 48px 0; }
+  .lp-bottom-cta__inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+  .lp-bottom-cta h2 { margin: 10px 0 0; font-size: clamp(23px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.04em; }
+  .lp-big-btn { display: inline-flex; align-items: center; gap: 16px; min-height: 48px; padding: 0 20px; background: #ff6900; color: #061824; font-size: 12px; font-weight: 800; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+
+  @media (max-width: 1040px) {
+    .lp-hero__grid { grid-template-columns: 1fr; }
+    .lp-geoms__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lp-sec-head, .lp-bottom-cta__inner { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 600px) {
+    .lp-wrap { width: calc(100% - 28px); }
+    .lp-geoms__grid, .lp-details-row { grid-template-columns: 1fr; }
+  }
+</style>

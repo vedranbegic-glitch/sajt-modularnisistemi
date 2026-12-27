@@ -4,6 +4,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const programs = [
   {
     id: '01',
+    name: 'UV-C sistemi za dezinfekciju',
+    statement: 'Mikrobiološka sigurnost. Dokazana u pogonu.',
+    summary: 'Inox UV-C tuneli za transportne trake, UV-Smart moduli za punilice, zatvoreni protočni uređaji za rad u prisustvu ljudi (99,00% manje plesni) i HVAC sistemi.',
+    image: '/images/uv-c/uv-c-tunel-na-transporteru.webp',
+    alt: 'Inox UV-C tunel za dezinfekciju na industrijskom transporteru',
+    href: '/uv-c-sistemi/',
+    tags: ['253,7 nm bez hemikalija', '99% redukcija (AD Imlek)', 'SRPS ISO/IEC 17025'],
+  },
+  {
+    id: '02',
     name: 'Inox sistemi odvodnjavanja',
     statement: 'Geometrija koja prati prostor.',
     summary: 'Ravne, lučne, kružne, elipsaste i S-forme. Konstrukcija i dimenzije na zahtev, uz pažnju posvećenu svakom detalju.',
@@ -13,7 +23,7 @@ const programs = [
     tags: ['AISI 304 / 316', 'Lim 2 mm', 'Geometrija na zahtev'],
   },
   {
-    id: '02',
+    id: '03',
     name: 'Modularne čelične podkonstrukcije',
     statement: 'Čelična osnova. Sloboda primene.',
     summary: 'Modularna osnova za podeste, platforme oko mašina, tehničke prostore i druge namene. Završna obloga bira se prema projektu.',
@@ -23,20 +33,20 @@ const programs = [
     tags: ['Čelični moduli', 'Nivelacija', 'Različite primene'],
   },
   {
-    id: '03',
+    id: '04',
     name: 'Fire Pit Grill',
     statement: 'Konstrukcija, vatra i funkcija.',
     summary: 'Čelični element za okupljanje i pripremu hrane na otvorenom. Proizvod u kojem materijal, oblik i funkcija čine celinu.',
     image: '/images/fire-pit/fire-pit-grill-terasa-vatra-sumrak.webp',
     alt: 'Fire Pit Grill u večernjem ambijentu terase',
     href: '/fire-pit-grill/',
-    tags: ['Čelična konstrukcija', 'Spoljašnja primena', 'Funkcionalan dizajn'],
+    tags: ['Čelična konstrukcija', 'Spoljašnja primena', 'Po specifikaciji'],
   },
 ];
 
-const pageTitle = 'Inox kanalice, čelične podkonstrukcije i Fire Pit';
-const pageDescription = 'Inox sistemi odvodnjavanja po meri, modularne čelične podkonstrukcije i Fire Pit Grill. Precizna konstrukcija i rešenja za Srbiju i region.';
-const ogImage = '/images/engineering/hero-inox-s-forma-premium.webp';
+const pageTitle = 'UV-C sistemi, inox kanalice, podkonstrukcije i Fire Pit';
+const pageDescription = 'Proizvodni programi Modularnih Sistema: industrijski UV-C sistemi za dezinfekciju, inox kanalice po meri, modularne čelične podkonstrukcije i Fire Pit Grill.';
+const ogImage = '/images/uv-c/uv-c-tunel-na-transporteru.webp';
 const breadcrumbs = [
   { name: 'Početna', path: '/' },
   { name: 'Proizvodi', path: '/proizvodi/' },
@@ -50,15 +60,15 @@ const breadcrumbs = [
         <div class="hero__copy">
           <p class="eyebrow"><span></span> MODULARNI SISTEMI / PREMIUM ENGINEERING</p>
           <p class="hero__display">Proizvodi sa <em>razlogom.</em></p>
-          <h1 id="programs-title" class="hero__seo-title">Proizvodni programi: inox odvodnjavanje, podkonstrukcije i Fire Pit Grill</h1>
-          <p class="hero__lead">Inox kanalice po meri, modularne čelične podkonstrukcije i Fire Pit Grill. Izaberite program prema nameni prostora i pogledajte konstrukciju, primene i tehničke podatke.</p>
+          <h1 id="programs-title" class="hero__seo-title">Proizvodni programi: UV-C sistemi za dezinfekciju, inox odvodnjavanje, podkonstrukcije i Fire Pit Grill</h1>
+          <p class="hero__lead">Industrijski UV-C sistemi sa laboratorijskim dokazima, inox kanalice po meri, modularne čelične podkonstrukcije i Fire Pit Grill. Izaberite program prema nameni.</p>
           <a class="button button--orange" href="#programi">Istražite programe <span aria-hidden="true">↗</span></a>
           <p class="hero__note">OBLIK. FUNKCIJA. KONSTRUKCIJA.</p>
         </div>
-        <a class="hero__visual" href={programs[0].href} aria-label="Istražite inox sisteme odvodnjavanja">
+        <a class="hero__visual" href={programs[0].href} aria-label="Istražite UV-C sisteme za dezinfekciju">
           <img src={programs[0].image} alt={programs[0].alt} width="1280" height="720" fetchpriority="high" />
-          <span class="hero__visual-top">PROIZVOD U FOKUSU <strong>01 / 03</strong></span>
-          <span class="hero__visual-bottom"><strong>Inox odvodnjavanje</strong><span aria-hidden="true">↗</span></span>
+          <span class="hero__visual-top">NOVI PROGRAM U FOKUSU <strong>01 / 04</strong></span>
+          <span class="hero__visual-bottom"><strong>UV-C sistemi za dezinfekciju</strong><span aria-hidden="true">↗</span></span>
         </a>
       </div>
       <div class="container hero__strip" aria-label="Proizvodni programi">
@@ -118,7 +128,7 @@ const breadcrumbs = [
   .container{width:min(1200px,calc(100% - 64px));margin-inline:auto}.eyebrow{display:flex;align-items:center;gap:11px;font-size:10px;letter-spacing:.14em;font-weight:800;color:#d7580a}.eyebrow span{width:21px;height:2px;background:var(--accent);flex:none}
   .hero{background:var(--deep);color:white;padding-top:36px}.hero__grid{display:grid;grid-template-columns:43% minmax(0,1fr);gap:45px;align-items:center;min-height:395px}.hero__copy{padding:20px 0 35px}.hero .eyebrow{color:#ff9a50}.hero__display{font-size:clamp(41px,4.7vw,68px);letter-spacing:-.065em;line-height:1.04;max-width:510px;margin:28px 0 12px;font-weight:800}.hero__seo-title{font-size:12.5px;font-weight:600;line-height:1.5;letter-spacing:.01em;color:#93aab8;max-width:460px;margin:0 0 12px}.hero__lead{color:#bfd0da;max-width:440px;line-height:1.7;font-size:14px;margin-bottom:25px!important}.button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;padding:14px 18px;font-size:12px;font-weight:800;min-height:47px;border:1px solid transparent}.button--orange{background:var(--accent);color:#091521}.button span,.program__link span,.contact__email span{font-size:19px}.hero__note{margin-top:24px!important;font-size:9px;letter-spacing:.16em;color:#869eab}
   .hero__visual{position:relative;display:block;height:340px;overflow:hidden;background:#111b21;border:1px solid #ffffff24}.hero__visual img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}.hero__visual:after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#06131fb8);pointer-events:none}.hero__visual-top,.hero__visual-bottom{position:absolute;z-index:1;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;color:white}.hero__visual-top{top:18px;font-size:9px;letter-spacing:.13em}.hero__visual-top strong{color:#ff9b55}.hero__visual-bottom{bottom:17px}.hero__visual-bottom strong{font-size:21px;letter-spacing:-.04em}.hero__visual-bottom>span{font-size:23px;color:#ff8535}
-  .hero__strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #ffffff31}.hero__strip a{display:flex;align-items:center;gap:10px;min-height:55px;padding:12px 15px;color:#d2dfe5;font-size:12px;border-right:1px solid #ffffff21}.hero__strip a:first-child{padding-left:0}.hero__strip a:last-child{border-right:0}.hero__strip small{color:#ff873d;font-size:10px}.hero__strip a>span{margin-left:auto;color:#ff873d;font-size:16px}
+  .hero__strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff31}.hero__strip a{display:flex;align-items:center;gap:10px;min-height:55px;padding:12px 15px;color:#d2dfe5;font-size:12px;border-right:1px solid #ffffff21}.hero__strip a:first-child{padding-left:0}.hero__strip a:last-child{border-right:0}.hero__strip small{color:#ff873d;font-size:10px}.hero__strip a>span{margin-left:auto;color:#ff873d;font-size:16px}
   .catalog{padding:65px 0 75px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:27px}.section-heading h2,.principle h2,.contact h2{font-size:clamp(32px,3.6vw,49px);line-height:1.07;letter-spacing:-.055em;font-weight:800;margin-top:15px}.section-heading h2 em{color:#83919a}.section-heading>p{max-width:335px;color:var(--muted);font-size:13px;line-height:1.75}
   .catalog__items{display:grid;gap:15px}.program{display:grid;grid-template-columns:47% 53%;min-height:270px;background:#fff;border:1px solid #dce3e7}.program__image{position:relative;min-height:270px;display:block;overflow:hidden;background:#15212a}.program__image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .45s}.program:first-child .program__image img{object-position:center}.program__image:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#06131f66,transparent 40%)}.program__image>span{position:absolute;top:19px;left:22px;z-index:1;color:#fff;font-size:9px;letter-spacing:.15em;font-weight:700}.program__body{padding:25px 35px;display:flex;flex-direction:column;align-items:start}.program__num{font-size:9px;letter-spacing:.15em;color:#c35817;font-weight:800}.program h3{font-size:clamp(20px,2.1vw,28px);letter-spacing:-.04em;line-height:1.18;margin-top:11px}.program__statement{font-size:16px;color:#e2620e;font-weight:800;margin-top:7px!important}.program__summary{font-size:12px;line-height:1.7;color:#657480;margin-top:10px!important;max-width:520px}.program__tags{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}.program__tags span{font-size:10px;border:1px solid #d6dee3;padding:5px 8px;color:#435767}.program__link{display:flex;align-items:center;gap:18px;color:#132939;font-size:11px;font-weight:800;margin-top:auto;border-bottom:1px solid var(--accent);padding-bottom:5px}.program__link span{color:var(--accent)}
   .principle{background:#071b29;color:white;padding:53px 0}.principle__grid{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:60px}.principle h2{max-width:530px}.principle p:last-child{color:#b4c5ce;font-size:14px;line-height:1.85;max-width:460px}
